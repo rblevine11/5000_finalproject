@@ -1,11 +1,9 @@
 ---
-title: "Landing page"
+title: "Winning the Draft: Can The Numbers Help NBA Teams Save Millions?"
 ---
 
-# Winning the Draft: Can The Numbers Help NBA Teams Save Millions?
-
 ## Motivation
-As soon as a player is drafted to the NBA, the team making the pick is on the hook for millions of dollars over multiple years. The 2026 rookie scale has the first overall pick making $66 million (https://www.spotrac.com/nba/cba/rookie-scale) over four years, given he is not released with the 30th pick's contract being worth up to $15 million. Teams cannot only factor in the cost of a contract. They must take into account the opportunity cost of missing out on a potential all star that can help them win a championship. More often than not, a player is passed over at least once and turns out to be better than those drafted before him. The goal of this project is to find any opportunities for teams to maximize their chances of hitting on their picks.
+As soon as a player is drafted to the NBA, the team making the pick is on the hook for millions of dollars over multiple years. The 2026 rookie scale has the first overall pick making $66 million [Spotrac](https://www.spotrac.com/nba/cba/rookie-scale) over four years, given he is not released with the 30th pick's contract being worth up to $15 million. Teams cannot only factor in the cost of a contract. They must take into account the opportunity cost of missing out on a potential all star that can help them win a championship. More often than not, a player is passed over at least once and turns out to be better than those drafted before him. The goal of this project is to find any opportunities for teams to maximize their chances of hitting on their picks.
 
 
 ### Literature review
@@ -23,7 +21,7 @@ Overall my project incorporates aspects of other research I assume to be valueab
 ### Research Questions
 
 1. Can stats, player age, and combine measurements predict college players NBA outcomes?
-2.  Does the draft position indicate a player's opportunity to get minutes and stay in the league differently than who makes an impact when they play
+2.  Does the draft position indicate a player's opportunity to get minutes and stay in the league differently than who makes an impact when they play?
 3.  Do measurements from the NBA combine add any predictive power once college production is known?
 4.  Which players did the draft over- or under-value, and could college data have flagged them?
 5.  Are there distinct prospect archetypes, and are they over- or under-valued according to the numbers?
@@ -34,8 +32,9 @@ Overall my project incorporates aspects of other research I assume to be valueab
 
 | Source | Data |
 |---|---|
-| [nba_api](https://github.com/swar/nba_api) | Draft history, combine stats, player bios, player stats | Every pick: year, round, pick number, team, college |
+| [nba_api](https://github.com/swar/nba_api) | Draft history, combine stats, player bios, player stats |
 | [CollegeBasketballData](https://collegebasketballdata.com) | Draft picks with school info, college stats, recruiting rankings |
 
 ### About Me
 
+This project was completed by Ryan Levine for DSAN 5000 at Georgetown. [Learn more about me](about.qmd).

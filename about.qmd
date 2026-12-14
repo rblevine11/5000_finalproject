@@ -1,9 +1,19 @@
 ---
-title: "About"
+title: "About Me"
 ---
 
-### Create an "About You" Page  
+I'm Ryan Levine, a graduate student in the Data Science and Analytics (DSAN) program at Georgetown University. I currently work for the men's basketball team at Georgetown and am an inspiring NBA general manager. I previously worked as a student manager with the University of Michgan men's team and have completed two internships with NBA teams: the Oklahoma City Thunder front office and Atlanta Hawks coaching staff.
 
-- Develop your "About You" page. You can reuse content from previous assignments.
-- You can include the content here or on a separate page.
-   - It’s recommended to create one "About You" page for all DSAN projects, with links to your various class projects.
+## Education
+
+- **M.S. Data Science and Analytics**, Georgetown University, 2027
+- **B.S. Data Science**, University of Michigan, 2026
+
+## Skillset
+
+- Python, SQL, R
+
+## Contact
+
+- GitHub: [rblevine11](https://github.com/rblevine11)
+- LinkedIn: [https://www.linkedin.com/in/ryan-levine-861986200/]

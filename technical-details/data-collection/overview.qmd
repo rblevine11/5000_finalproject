@@ -1,12 +1,9 @@
 # Overview
 
-In this section, provide a high-level overview for technical staff, summarizing the key tasks and processes carried out here. Include the following elements:
+I collected data from each players college career, their age at the draft, combine measurements and testing outcomes, high school recruiting rankings and NBA outcomes. All of this information ideally has predictive power for how good they are in the NBA. If a player has skill, it will usually show in college and then the team hopes it will translate to the NBA. Age is a factor many teams weigh heavily since the younger a player is, the steeper their potential development curve is. At the NBA combine, they measure skills to evaluate a players athleticism and size. If a player has size compared to their position group, that usually will give them an advantage. At the combine they also go through shooting drills which teams don't put a lot of weight in since its a very small sample size not always in game settings. Lastly, the high school rankings usually gives a baseline for a player's talent level. 
 
-- **Goals**: Clearly define the purpose of the tasks or analysis being conducted.
-- **Motivation**: Explain the reasoning behind the work, such as solving a specific problem, improving a system, or optimizing performance.
-- **Objectives**: Outline the specific outcomes you aim to achieve, whether it's implementing a solution, analyzing data, or building a model.
+## Sources
+The first source I used was nba_api through python, which doesn't require a key. The endpoints I used were: DraftHistory, DraftCombineStats, CommonAllPlayers, LeagueDashPlayerStats (Base and Advanced), LeagueDashPlayerBioStats, and PlayerIndex. This gave me the combine stats, draft information, and nba metrics needed.
 
-This overview should give technical staff a clear understanding of the context and importance of the work, while guiding them on what to focus on in the details that follow.
-
-
+The second source I used was from CollegeBasketballData via cbbd package and api. This required a free key that I stored in .env and never committed. It limits users to 1,000 calls a month, so I had to make sure I didn't surpass this. The data provided included draft picks, player college season stats, and recruiting info. 
 
