@@ -1,11 +1,5 @@
-# Instructions 
-
-`Note`: You should remove these instructions once you have read and understood them. They should not be included in your final submission.
-
-`Remember:` Exactly what do you on this page will be specific you your project and data. Some things might "make more sense" on other pages, depending on your workflow, for example, you might feel that normalization and scaling should be included in a later section, dealing with machine learning, rather than here, that is totally fine. Organize your project in the way that makes the most sense to you.  
 
 ## Suggested page structure
-
 Here’s one suggested structure for organizing your technical pages. You can adjust this as needed:
 
 `Audience`:Remember that these are written for a technical audience. Assume they have completed the DSAN program, but would appreciate refreshers of the important concepts. 

@@ -1,0 +1,9 @@
+---
+title: "About"
+---
+
+### Create an "About You" Page  
+
+- Develop your "About You" page. You can reuse content from previous assignments.
+- You can include the content here or on a separate page.
+   - It’s recommended to create one "About You" page for all DSAN projects, with links to your various class projects.
