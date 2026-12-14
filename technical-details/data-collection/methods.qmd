@@ -10,10 +10,6 @@ To collect the data, I used Python ina Jupyter notebook and needed two packages:
 5. College stats, draft picks, and recruiting rankings from CollegeBasketballData, needing to loop over seasons due to function input requirements
 6. Saved each pull as a raw CSV in data/raw-data folder
 
-## Problems Incurred
-- The DraftBoard endpoint gave a JSONDecodeError, so a player's age at draft came from his bio.
-- cbbd athlete IDs were mostly missing, so I matched picks to college stats by cleaned name and season (37% to 91% matched).
-
 | File | Source | Rows | Columns | Contents|
 |---|---|---|---|---|
 | `draft_data.csv` | nba_api DraftHistory | 8,434 | 14 | Draft pick: player, year, round, pick, team, college |
@@ -26,11 +22,3 @@ To collect the data, I used Python ina Jupyter notebook and needed two packages:
 | `cbbd_draft_picks.csv` | CBBD Draft API | 1,195 | 17 | school, conference, pick |
 | `cbbd_player_seasons.csv` | CBBD Stats API | 126,542 | 47 | games, minutes, shooting, usage, PORPAG, win shares |
 | `cbbd_recruits.csv` | CBBD Recruiting API | 9,575 | 24 | ranking, rating, stars, height, weight |
-
-
-## Limitations
-- recruiting data only covers ~31%
-- name matching can miss players with name changes or nicknames
-
-## Reproducibility. 
-Data folders are git-ignored so not uploaded. To re-run, create an .env with your own key and run the notebook. The API cells are not run when the site renders.
