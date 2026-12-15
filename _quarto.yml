@@ -1,7 +1,7 @@
 project:
   type: website
   resources:
-    - audio
+    - data/processed-data/draft_model_table.csv
   render:
     - "*.qmd"
     - "*.ipynb"

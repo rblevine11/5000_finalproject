@@ -1,52 +1,21 @@
+I started off by exploring the dataset to understand what type of data waas stored within each column. The goal of cleaning is to get one row per draftee with standardized values that my code can work with without any issues. Cleaning is a very iterative process. I started working after my first clean and eventually added STUCK an indicator if draftees made it to their fourth year, switched to PIE as the response variable, normalized it to position, and fixed the minutes per game bug. A key part of data cleaning is dealing with missing data. For variables such as age, the median for players with the same number of years in college was filled in. The combine was missing a lot of data but it wasn't random. 46% of top-5 picks skipped the combine.
 
-## Suggested page structure
-Here’s one suggested structure for organizing your technical pages. You can adjust this as needed:
+Offensive, defensive and net ratings and win shares had data errors with impossible values, so I set them to missing instead of removing those players. Some of the percent scales were decimals and others were out of 100. Scaling was done in the modeling pipeline. It takes the mean and standard deviation from each training fold only and applies them to the test fold. The one stat I did scale here is PIE within each position to make it PIE_POS. PIE and minutes are right-skewed, but tree models aren't affected by skew, and the linear models' residuals looked acceptable on the parity plot.
 
-`Audience`:Remember that these are written for a technical audience. Assume they have completed the DSAN program, but would appreciate refreshers of the important concepts. 
+Lastly, I subset the data to only D1 players from the 2008-22 drafts. The data starts in 2003-04 and I need 4 years of NBA data. I did not include skipped college or player overseas since it is difficult to standardize their stats to a comparable level. Players must play in 10+ college games to have a large enough sample size to level off their stats. This gave me 702 players in total.
 
-- **Introduction and Motivation:** Briefly outline your plan. What are you doing on this page, and why? Provide context and explain the goals of your analysis.
-- **Overview of Methods:** Give a concise explanation of the methods used. For example, if using K-Means clustering, describe what it is, how it works, the inputs and outputs, and key hyperparameters.
-- **Code:** Include the code you used to implement your workflow.
-- **Summary and Interpretation of Results:** Summarize your findings, interpret the results, and discuss their technical implications.
+I picked PIE_4 as the response variable. It is an all encompasing metric PIE, averaged over four years.
 
-## General comments:
-
-- **Iterative Process**: Data cleaning is often not a one-time process. As your analysis progresses, you may need to revisit the cleaning phase, and re-run the code, to adjust to new insights or requirements.
-- **Clarity and Reproducibility**: Ensure your documentation is clear and thorough. Others should be able to follow your steps and achieve the same results.
-- **Visualizations**: Use before-and-after visualizations to illustrate the impact of your cleaning steps, making the process more intuitive and transparent.
-
-By the end of this phase, your cleaned data should be well-documented and ready for further stages, such as **Exploratory Data Analysis (EDA)** and **Machine Learning**.
-
-## What to address 
-
-The following is a list of some of the things you should address on this page. This list is not exhaustive, and you should use your judgment to decide what is most relevant to your project.
-
-The **Data Cleaning** page of your portfolio is where you document the process of transforming your raw data into a usable format. Data cleaning is essential for ensuring the quality of your analysis, and this page should serve as a clear and reproducible guide for anyone reviewing your work. It also provides transparency, allowing others to trace the steps you took to prepare your data.
-
-The following is a guide to help you get started with possible thing to address on this page .
-
-- **Description of the Data Cleaning Process**: Explain the steps you took to clean and preprocess the data.
-- **Code Documentation**: Provide the code used in the data cleaning process (link to GitHub or embed the code directly).
 - **Provide examples of data before and after cleaning**: e.g. with df.head() or df.describe()
-- **Raw and Cleaned Data Links**: Ensure your page links to both the original (raw) dataset and the cleaned dataset. (please keep organized and store the cleaned data in `data/processed-data`, or similar location which doesn't get synced to GitHub)
-
-Possible things to include:
 
 **Introduction to Data Cleaning**:
 
-- Provide a brief explanation of the data cleaning phase, its importance in preparing the data for further analysis (EDA, modeling), and its iterative nature.
-- Mention that data cleaning may need to be revisited as the project evolves and analysis goals change.
-
 **Managing Missing Data**:
 
-- **Identify Missing Values**: Explain how you identified missing data and where it occurred.
-- **Handling Missing Data**: Describe how missing values were addressed (e.g., imputation, removal of rows/columns).
 - **Visualize Missing Data**: Include visualizations (e.g., heatmaps) showing missing values before and after handling them.
 
 **Outlier Detection and Treatment**:
 
-- **Identify Outliers**: Describe the methods you used to detect outliers in the dataset.
-- **Addressing Outliers**: Explain how outliers were treated (e.g., removal, transformation, or retaining them for analysis).
 - **Visualize Outliers**: Use visualizations (e.g., box plots) to show how outliers were managed.
 
 
@@ -58,8 +27,6 @@ Possible things to include:
 
 **Normalization and Scaling**:
 
-- **Data Distribution Analysis**: Check and discuss the distribution of numerical variables (e.g., skewness).
-- **Normalization Techniques**: Describe any normalization or scaling techniques used (e.g., min-max scaling, z-score normalization).
 - **Before-and-After Visualizations**: Provide visualizations comparing the data before and after scaling or normalization.
 
 **Subsetting the Data**:
