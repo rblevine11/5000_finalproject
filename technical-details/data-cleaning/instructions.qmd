@@ -1,37 +1,38 @@
-I started off by exploring the dataset to understand what type of data waas stored within each column. The goal of cleaning is to get one row per draftee with standardized values that my code can work with without any issues. Cleaning is a very iterative process. I started working after my first clean and eventually added STUCK an indicator if draftees made it to their fourth year, switched to PIE as the response variable, normalized it to position, and fixed the minutes per game bug. A key part of data cleaning is dealing with missing data. For variables such as age, the median for players with the same number of years in college was filled in. The combine was missing a lot of data but it wasn't random. 46% of top-5 picks skipped the combine.
+## Introduction
 
-Offensive, defensive and net ratings and win shares had data errors with impossible values, so I set them to missing instead of removing those players. Some of the percent scales were decimals and others were out of 100. Scaling was done in the modeling pipeline. It takes the mean and standard deviation from each training fold only and applies them to the test fold. The one stat I did scale here is PIE within each position to make it PIE_POS. PIE and minutes are right-skewed, but tree models aren't affected by skew, and the linear models' residuals looked acceptable on the parity plot.
+I started by exploring the dataset to understand what type of data was stored in each column. The goal of cleaning is to get one row per draftee, with standardized values that my code can work with without any issues.
 
-Lastly, I subset the data to only D1 players from the 2008-22 drafts. The data starts in 2003-04 and I need 4 years of NBA data. I did not include skipped college or player overseas since it is difficult to standardize their stats to a comparable level. Players must play in 10+ college games to have a large enough sample size to level off their stats. This gave me 702 players in total.
+Cleaning was an iterative process. After my first pass, I went back to add STUCK (an indicator of whether a draftee made it to his fourth year), switched to PIE as the response variable, normalized PIE by position, and fixed a minutes-per-game bug.
 
-I picked PIE_4 as the response variable. It is an all encompasing metric PIE, averaged over four years.
+## Response Variables
 
-- **Provide examples of data before and after cleaning**: e.g. with df.head() or df.describe()
+| Target | Definition |
+|---|---|
+| `STUCK` | Still in the league in year 4 |
+| `TIER` | Bench / Rotation / Starter, based on minutes per game |
+| `PIE_4` | Impact per minute: PIE, an all-in-one box score metric, minutes-weighted over the first 4 seasons (500+ minutes only) |
+| `PIE_POS` | `PIE_4` relative to other players at the same position (z-score) |
 
-**Introduction to Data Cleaning**:
+## Missing Data
 
-**Managing Missing Data**:
+For age at draft, missing values were filled with the median age of players with the same number of college seasons, and a flag column marks which values were filled in. The combine was missing a lot of data, but not at random: 46% of top-5 picks skipped it.
 
-- **Visualize Missing Data**: Include visualizations (e.g., heatmaps) showing missing values before and after handling them.
+## Outliers
 
-**Outlier Detection and Treatment**:
+Offensive, defensive and net ratings and win shares had data errors with impossible values, so I set those values to missing instead of removing the players.
 
-- **Visualize Outliers**: Use visualizations (e.g., box plots) to show how outliers were managed.
+## Data Types and Transformations
 
+Some percentages were stored as decimals and others out of 100, so I converted all of them to a 0–1 scale.
 
-**Data Type Correction and Formatting**:
+## Normalization and Scaling
 
-- **Review Data Types**: Summarize the types of variables (numerical, categorical, date-time, etc.) and ensure they are correctly formatted.
-- **Transformation**: Document any transformations performed, such as converting date formats, handling categorical variables, or encoding labels.
-- **Impact of Changes**: Briefly explain why these changes were necessary for accurate analysis.
+Feature scaling was done in the modeling pipeline. It takes the mean and standard deviation from each training fold only and applies them to the test fold. The one variable I scaled here is PIE within each position, which creates `PIE_POS`. PIE and minutes are right-skewed, but tree models aren't affected by skew, and the linear models' residuals looked acceptable on the parity plot.
 
-**Normalization and Scaling**:
+## Subsetting the Data
 
-- **Before-and-After Visualizations**: Provide visualizations comparing the data before and after scaling or normalization.
+- **D1 players only.** I did not include players who skipped college or played overseas, since their stats are difficult to standardize to a comparable level.
+- **2008–2022 drafts.** College data starts in 2003-04, and every player needs 4 years of NBA data.
+- **10+ college games**, so each player's stats are based on a large enough sample to stabilize.
 
-**Subsetting the Data**:
-
-- **Data Filtering**: Explain any subsetting or filtering of the data (e.g., selecting quantitative or qualitative columns).
-- **Rationale**: Justify why you chose to work with a particular subset of the data.
-
-
+This left 702 players in total.
