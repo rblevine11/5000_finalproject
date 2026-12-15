@@ -1,83 +1,21 @@
-# Instructions 
+## Introduction
+The goal of EDA is to find overall trends and useful statistics to pay attention to in the modeling process. I was hoping to see which traits in draft picks differ across NBA outcomes before modeling.
 
-`Note`: You should remove these instructions once you have read and understood them. They should not be included in your final submission.
+## Univariate Analysis
+Most features seem to be roughly symmetric according to skew and kurtosis, so I did not transform any. Assists per 40 was the only stat that was heavily right skewed but the standardizing and Lasso handle it for the linear model. 69% of players were still in the NBA in year four (STUCK). The tiers are relatively balanced with 272 starters, 254 rotation, and 176 bench. Guards are the largest group with 316, then wings with 217 and finally bigs at 130. This is an imperfect sorting process with players marked with two positions such as G-F counted as just their first one (G). 39 players had no listed position, but none of them have a PIE value, so this doesn't affect later steps.
 
-`Remember:` Exactly what do you put on this page will be specific you your project and data. Some things might "make more sense" on one page rather than another, depending on your workflow. Organize your project in a logical way that makes the most sense to you.  
+## Draft Position and Outcomes
+Pick vs PIE had a correlation of -0.27 compared to -0.68 of pick vs minutes. Draft slot strongly correlated with how much a player plays but only weakly correlates for how well he plays per minute. 95% of top 5 picks were starters based off of minutes and that falls off heavily once you get to the second round. This is also likely because the higher a team picks, usually the worse they are so rookies are able to contribute from the jump. Looking at minutes alone, the biggest steals were late picks such as Isaiah Thomas (#60), and the biggest busts included Anthony Bennett (#1).
 
-## Suggested page structure
-
-Here’s one suggested structure for organizing your technical pages. You can adjust this as needed:
-
-`Audience`:Remember that these are written for a technical audience. Assume they have completed the DSAN program, but would appreciate refreshers of the important concepts. 
-
-- **Introduction and Motivation:** Briefly outline your plan. What are you doing on this page, and why? Provide context and explain the goals of your analysis.
-- **Overview of Methods:** Give a concise explanation of the methods used. For example, if using K-Means clustering, describe what it is, how it works, the inputs and outputs, and key hyperparameters.
-- **Code:** Include the code you used to implement your workflow.
-- **Summary and Interpretation of Results:** Summarize your findings, interpret the results, and discuss their technical implications.
-
-## What to address 
-
-The following is a list of some of the things you should address on this page. This list is not exhaustive, and you should use your judgment to decide what is most relevant to your project.
-
-The **EDA (Exploratory Data Analysis)** tab in your portfolio serves as a crucial foundation for your project. It provides a thorough overview of the dataset, highlights patterns, identifies potential issues, and prepares the data for further analysis. Follow these instructions to document your EDA effectively:
-
-The goal of EDA is to gain a deeper understanding of the dataset and its relevance to your project’s objectives. It involves summarizing key data characteristics, identifying patterns, anomalies, and preparing for future analysis phases.
-
-Here are suggestions for things to include on this page 
-
-**Univariate Analysis**:
-
-- **Numerical Variables**:
-    - Provide summary statistics (mean, median, standard deviation).
-    - Visualize distributions using histograms or density plots.
-- **Categorical Variables**:
-    - Present frequency counts and visualize distributions using bar charts or pie charts.
-- **Key Insights**:
-    - Highlight any notable trends or patterns observed.
-
-**Bivariate and Multivariate Analysis**:
-
-- **Correlation Analysis**:
-  - Analyze relationships between numerical variables using a correlation matrix.
-  - Visualize with heatmaps or pair plots and discuss any strong correlations.
-- **Crosstabulations**:
-  - For categorical variables, use crosstabs to explore relationships and visualize them with grouped bar plots.
-- **Feature Pairings**:
-  - Analyze relationships between key variables, particularly those related to your target.
-  - Visualize with scatter plots, box plots, or violin plots.
-
-**Data Distribution and Normalization**:
-
-- **Skewness and Kurtosis**:
- - Analyze and discuss the distribution of variables.
- - Apply transformations (e.g., log transformation) if needed for skewed data.
-- **Normalization**:
- - Apply normalization or scaling techniques (e.g., min-max scaling, z-score).
- - Document and visualize the impact of normalization.
+## What Separates the Tiers
+I used Kruskal-Wallis tests to see if the continuous variables differed across the three tiers of starter, rotation, and bench. It compares rankings instead of means, so outliers don't affect it as much. Age (H = 70.3) separates the tiers the most, then recruiting rating (33.5), and points over replacement per adjusted game (PORPAG, 24.0). How efficient a player is (eFG%) doesn't have any significant difference (p = .37). A player's bio and production matters more than efficiency. Starters were drafted a year younger than bench players (21.2 vs 22.3). 54% of one-and-dones become starter compared with 23% four-year players. Most players that leave college after one year tend to make that decision because they are good enough and are highly regarded, otherwise they will stay in college to try to raise their draft stock. Players who stuck were younger at the time of the draft than those who did not according to t-tests run (t = −7.8). This is also an indication of teams sticking it out with younger guys because of their belief of their higher ceiling for development.
 
 
-**Statistical Insights**:
+## Correlations
+Looking at the heatmap to find correlations of feature pairs, I tried to remove any redundant ones. Some key ones included: stars/rating .93, TS%/eFG% .92, height/reach .91. That is also why I used PCA on the combine in the unsupervised learning section and Lasso/Ridge in the supervised learning section.
 
-- Conduct basic statistical tests (e.g., T-tests, ANOVA, chi-square) to explore relationships between variables.
-- Summarize the statistical results and their implications for your analysis.
+## Data Quality
+63% of top-5 picks skipped the athletic tests while only 20-33% of the later picks skipped it. The NBA did not make this mandatory until 2024, outside of my data range ([ESPN](https://www.espn.com/nba/story/_/id/36224467/nba-nbpa-memo-outlines-new-nba-draft-selection-requirements)). Missing combine data is tied to draft position.
 
-
-**Data Visualization and Storytelling**:
-
-
-- **Visual Summary**:
- - Present key insights using charts and visualizations (e.g., Matplotlib, Seaborn, Plotly).
- - Ensure all visualizations are well-labeled and easy to interpret.
-- **Interactive Visualizations (Optional)**:
- - Include interactive elements (e.g., Plotly, Bokeh) to allow users to explore the data further.
-
-
-**Conclusions and Next Steps**:
-
-- **Summary of EDA Findings**:
- - Highlight the main takeaways from the EDA process (key trends, patterns, data quality issues).
-- **Implications for Modeling**:
- - Discuss how your EDA informs the next steps in your project (e.g., feature selection, data transformations).
- - Outline any further data cleaning or preparation required before moving into modeling.
-
-
+## Implications for Modeling
+Age goes into every model as well as interactions with certain stats. The production stats matter and not as much the efficiency. Because of redundant features, regularization and PCA are needed. Missing stats from the combine will be need to be handled with imputation.

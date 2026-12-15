@@ -27,7 +27,7 @@ Some percentages were stored as decimals and others out of 100, so I converted a
 
 ## Normalization and Scaling
 
-Feature scaling was done in the modeling pipeline. It takes the mean and standard deviation from each training fold only and applies them to the test fold. The one variable I scaled here is PIE within each position, which creates `PIE_POS`. PIE and minutes are right-skewed, but tree models aren't affected by skew, and the linear models' residuals looked acceptable on the parity plot.
+Feature scaling was done in the modeling pipeline. It takes the mean and standard deviation from each training fold only and applies them to the test fold. The one variable I scaled here is PIE within each position, which creates `PIE_POS`. Most variables are close to symmetric, and the linear models' residuals looked acceptable on the parity plot.
 
 ## Subsetting the Data
 
