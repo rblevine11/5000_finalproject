@@ -1,45 +1,44 @@
+## Introduction
+My goal of using unsupervised learning is to compress 9 combine measurements into a few body traits using principal component analysis (PCA) and then look for prospect archetypes (clustering). There are 453 players with full combine data.
 
+## Part 1: Dimensionality Reduction
+### PCA
+PCA reduces the number of dimensions and extracts the most informative features by transforming correlated variables into a smaller subset, called principal components ([IBM](https://www.ibm.com/think/topics/principal-component-analysis)). To do this, I standardized the data so one with a larger range does not get weighed more heavily than variables with generally smaller values. Each component is an uncorrelated direction of max variance. This part was inspired by Teramoto et al [@teramoto2018predictive]. I picked k = 5 as my number of components based off of the scree plot. This kept 93.7% of variance. The 5 PCs from the loadings turned out to be: size vs quickness 52%, explosive/long 19%, bulk 10%, slow lateral 7.5%, slow sprint 5.6%. Looking at a scatterplot of PC1 vs PC2 color coded by tier, tiers overlap heavily.
 
-- **Introduction and Motivation:** Briefly outline your plan. What are you doing on this page, and why? Provide context and explain the goals of your analysis.
-- **Overview of Methods:** Give a concise explanation of the methods used. For example, if using K-Means clustering, describe what it is, how it works, the inputs and outputs, and key hyperparameters.
-- **Code:** Include the code you used to implement your workflow.
-- **Summary and Interpretation of Results:** Summarize your findings, interpret the results, and discuss their technical implications.
+### t-SNE
+T-distributed Stochastic Neighbor Embedding (t-SNE) is another dimensionality reduction technique that differs from PCA because it preserves the local structure and pattern for the data. It does this by looking at the probability of points being neighbors and tries to match those from higher dimension to lower dimension of that data using KL divergence ([Scikit-Learn](https://scikit-learn.org/stable/modules/generated/sklearn.manifold.TSNE.html)). It uses a hyperparameter perplexity to know how many neighbors each point considers. I tested perplexity values of 5, 30, and 50. 5 had fragmented small clumps, while 50 was smoother. I settled in the middle using 30. By position, the guards and bigs separated with wings in between, but by tier there's no clear separation.
 
-### Part 1: Dimensionality Reduction
+### PCA vs t-SNE
+PCA is linear, interpretable, and reusable as model features whereas t-SNE is better for viewing local groups, but the distances between clusters mean nothing and it can't be reused on new players. That is why I chose to put the PCs into the models.
 
-The objective of this section is to explore and demonstrate the effectiveness of PCA and t-SNE in reducing the dimensionality of complex data while preserving essential information and improving visualization.
+## Part 2: Clustering
+### K-Means
+K-means places data into similar groups based on the distance between their centroid in an iterative process. It aims to minimize the sum of distances between the data and their cluster centroids ([IBM](https://www.ibm.com/think/topics/k-means-clustering)). To pick k I looked at the elbow and silhouette plot to find where it reaches diminishing returns while having as high a silhouette score as possible. For the body type only clusters, the best silhouette was at k=2 so body types are not distinctly separated. For position, I used k = 3 to compare with the 3 position groups and they agreed moderately with an ARI of 0.47. ARI measures how much two clusterings agree with 1 being identical and 0 being no better than random. The k = 5 clusters vs position agreed less (0.28). Lastly, I clustered the PCs for body type and college stats to describe the kind of draft prospect. This led to 4 clusters:
 
-1. **PCA (Principal Component Analysis):**
-   - Apply PCA to your dataset.
-   - Determine the optimal number of principal components.
-   - Visualize the reduced-dimensional data.
-   - Analyze and interpret the results.
+The first table shows each archetype's average profile, and the second shows how they fared in the NBA.
 
-2. **t-SNE (t-distributed Stochastic Neighbor Embedding):**
-   - Implement t-SNE on the same dataset.
-   - Experiment with different perplexity values.
-   - Visualize the t-SNE output to reveal patterns and clusters.
-   - Compare the results of t-SNE with those from PCA.
+| Archetype | Players | PC_SIZE | Age | PORPAG | TS% | AST/40 | REB/40 | BLK/40 | 3PA/40 |
+|---|---|---|---|---|---|---|---|---|---|
+| Undersized playmakers | 101 | -1.98 | 21.97 | 4.43 | 0.58 | 5.64 | 5.10 | 0.37 | 5.90 |
+| Scoring wings | 124 | -0.26 | 22.59 | 4.24 | 0.61 | 2.73 | 7.30 | 0.77 | 5.63 |
+| Young athletic projects | 110 | -0.46 | 20.90 | 2.15 | 0.54 | 3.03 | 7.19 | 0.82 | 4.21 |
+| Traditional bigs | 118 | 2.40 | 21.73 | 3.00 | 0.60 | 1.63 | 11.99 | 2.59 | 0.89 |
 
-3. **Evaluation and Comparison:**
-   - Evaluate the effectiveness of PCA and t-SNE in preserving data structure.
-   - Compare the visualization capabilities of both techniques.
-   - Discuss the trade-offs and scenarios where one technique may perform better than the other.
+| Archetype | Avg pick | NBA MPG | Stuck rate | MPG vs. slot expectation |
+|---|---|---|---|---|
+| Undersized playmakers | 30.4 | 18.4 | 0.63 | +1.61 |
+| Scoring wings | 34.1 | 16.2 | 0.66 | +0.80 |
+| Young athletic projects | 30.6 | 16.5 | 0.69 | -0.01 |
+| Traditional bigs | 29.8 | 14.8 | 0.67 | -2.08 |
 
-### Part 2: Clustering Methods
+### DBSCAN
+Density-Based Spatial Clustering of Applications with Noise (DBSCAN) groups together closely packed data points in the feature space and then marks the outliers as noise. You do not need to specify the number of clusters in advance and DBSCAN does a good job of handling clusters of any shape. You do need to specify eps (the radius of the neighborhood) and min_samples (the minimum number of points to form a region) ([Geeks for Geeks](https://www.geeksforgeeks.org/machine-learning/dbscan-clustering-in-ml-density-based-clustering/)). I used a k-distance plot to choose eps = 3.8 which resulted in one main cluster with 11 noise points outside of it. There was no meaningful outlier group since the data has no dense separate groups, and the outliers didn't player a meaningfully diffierent minutes (p = 0.53).
 
-Apply clustering techniques (K-Means, DBSCAN, and Hierarchical clustering) to a selected dataset. The goal is to understand how each method works, compare their performance, and interpret the results.
+### Hierarchical (Ward)
+Hierarchical clustering groups data into a tree of nested clusters that can use a bottom up or top down approach. The bottom up approach I used (agglomerative) starts with every player as its own cluster and merges clusters into larger ones until a single final cluster emerges by minimizing within-cluster variance. At each step it merges the two clusters whose merge increases the within cluster variance the least ([Geeks for Geeks](https://www.geeksforgeeks.org/machine-learning/hierarchical-clustering/)). The dendrogram visualizes this, with the height of a merge showing how different the two groups were with longer vertical lines meaning more well-separated groups. I cut the tree at four clusters to match k-means, so I could compare the two methods directly. It has an ARI of 0.50 with K-Means meaning archetypes are moderately stable across methods. Traditional bigs are very stable with 113 of 118 landing in the same cluster. The other three groups are more mixed, similar to the body type exploration.
 
-1. **Clustering Methods:**
-   - Apply **K-Means**, **DBSCAN**, and **Hierarchical clustering** to your dataset.
-   - Write a technical summary for each method (2–4 paragraphs per method) explaining how it works, its purpose, and any model selection methods used (e.g., Elbow, Silhouette).
+## Results
+Looking at minutes vs draft-slot expectation by archetype, traditional bigs were picked earliest on average (29.8) but had around 2 fewer minutes per game than their slot predicts (Kruskal-Wallis p = 0.0006). However, STUCK vs their slot shows no difference (p = 0.31) so it's a role/minutes effect not bigs getting flushed out of the league. The body cluster with mostly bigs had the most bench players (39%) and the fewest starters (22%).
 
-2. **Results Section:**
-   - Discuss and visualize the results of each clustering analysis.
-   - Compare the performance of different clustering methods, noting any insights gained from the analysis.
-   - Visualize cluster patterns and how they relate (if at all) to existing labels in the dataset.
-   - Use professional, labeled, and clear visualizations that support your discussion.
-
-3. **Conclusion:**
-   - Summarize the key findings and their real-world implications in a non-technical way. Focus on the most important results and how they could apply to practical situations.
-
+## Conclusion (non-technical)
+My findings indicate that body types blur together. While archetypes exist, there is a lot of overlap. The clearest takeaway is that teams draft traditional bigs higher than the playing time they end up earning. One possible answer is that there tends to be fewer elite bigs in a given draft, so teams that need a big will pick them earlier than they would normally go. Also during this time, the league shift towards small ball may have cut minutes for traditional bigs.
