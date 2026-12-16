@@ -1,74 +1,50 @@
 # Final Report
 
-**Audio instructions:** 
+## Executive summary
 
-If you want, you can listen to the instructions:
+I studied the NBA draft to try and find inefficiencies within the market and teams' evaluation of players. I looked at draft prospects' college stats, player bios, and combine data. The draft slot a player was picked in said a lot about how many minutes they'd play and if they were able to have opportunities as a contributor in the rotation or a starter. It had less predictive power over their per-minute impact over the next four years in the league. The model showed when there was only minor disagreement between the numbers and the draft slot, there was not much of a difference between what actually happened, but then when the disagreement was major, the model sided with the right outcome about 64% of the time.
 
-<audio controls><source src="../audio/report-page.mp3" type="audio/mpeg"></audio>
+## Why it matters
 
-<sup> **Source**: Text-to-speech conversion done with Amazon Polly on AWS </sup>
+Front offices should care about draft mistakes because they invest significant time and capital in these players. A missed pick can set back a team drastically. Under the new CBA and roster rules, teams need to be really efficient in the draft because that is one of the few ways to build a contender. The opportunity cost is also very high because there is usually at least one or two very high caliber players in each draft.
 
-`Note`: These audio instructions should not be included in your final submission or repository, once you are done wiht them, please delete the files and remove them from the website. 
+## What I looked at
+
+I looked at data from the 2008 to the 2022 drafts which allowed me to have all the necessary college stats which started in 2004, and four years of NBA data per player. I gathered their bio data such as age as well as NBA combine stats and measurements that were taken. I also looked at their high school recruiting ratings. This left me with 702 players drafted out of a D1 college within that time period. I did not include players straight from high school or overseas because it is hard to compare their level of competition to college.
+
+## Key findings
+
+### 1. Draft slot decides opportunity
+
+Draft slot decides how much opportunity a player gets and says much less about how good that player will become. Teams that pick higher are usually those with the worst records so they have rosters that are not as talented and are able to give their rookies more playing time. 95% of top-5 picks became starters and 91% of 1st-rounders are still in the league in year 4 vs 44% of 2nd-rounders. Another key factor in this is that all first round contracts are guaranteed at least two years with team options for the next two years. Teams do not often decline these options because of the potential for these players to still develop early in their careers.
+
+{{< embed ../technical-details/eda/main.ipynb#pick-range >}}
+
+### 2. Big disagreements flag mistakes
+
+The model is not very good at deciphering players that aren't under or overvalued compared to where they are drafted, but the model often flags if a player is heavily over or undervalued based on their draft slot. When the model liked a player much more than his slot, he beat it 64% of the time. When the model thought he was drafted too high, he beat his slot only 37% of the time. Key examples flagged as steals were Kevin Love (#5) and Ty Lawson (#18). A miss flagged was Anthony Bennett (#1).
+
+{{< embed ../technical-details/supervised-learning/main.ipynb#scout-chart >}}
+
+### 3. The combine adds little
+
+The combine data seems like it should matter but does not add any predictive power once a player's college stats are known. This is still the case even after condensing the measurements into a few body-type scores.
+
+### 4. Small schools and traditional bigs
+
+Non-power-conference players may be undervalued. This could be because the scouts discount them for the competition they play. They beat their slot 57% vs 47% for power-conference players. Traditional bigs played about two fewer minutes per game than their draft slot predicts (from clustering). That could be because there are fewer bigs in a given draft, so if a team needs a big, they are more willing to draft them with their pick. During the studied time period, teams trended towards playing small ball basketball with more skill on the court at once, so the playing time would have also shrunk for bigs.
+
+{{< embed ../technical-details/unsupervised-learning/main.ipynb#bigs-minutes >}}
+
+## Recommendations
+
+Front offices should not undervalue small school players. If the stats model disagrees strongly with where a player should go, they should take a second look into their decision. The model is not better than the scouts overall, but it should be treated as a red flag and cause them to re-scout that player. The combine testing has little weight for predicting on-court impact. Its main value may be the interviews and medical testing.
 
 
-This report is designed for a **non-technical audience** (e.g., the general public, executives, marketing teams, or clients), focusing on **high-level insights**, **actionable results**, and **visualizations** to convey the impact without requiring technical knowledge. The goal is to highlight how a model affects business strategy or revenue without diving into complex methods.
+## Limitations
 
-## Guidelines for Creating a Good Narrative
+This analysis is limited because it is hard to measure a player's NBA performance based off of one number where a lot of his performance once he gets to the NBA depends on circumstances such as the coach he plays for and the team around him. Another limitation is that since the impact results only include players with 500 plus minutes, it weeds out all of the players that did not make it, which would inflate certain indicators. Furthermore, each player only has four NBA seasons measured, so late bloomers like Jaylen Brown, Bradley Beal and Victor Oladipo can look like misses.
 
-- **Clear Purpose**: Define the core message or objective early on.
-- **Know Your Audience**: Adjust language, tone, and detail based on the audience’s understanding.
-- **Strong Opening**: Start with a hook that sets context and stakes.
-- **Logical Flow**: Structure with a clear beginning, middle, and end.
-- **Key Insights**: Highlight the most important points; avoid unnecessary details or jargon.
-- **Data Support**: Use data to enhance the narrative without overwhelming.
-- **Visuals**: Incorporate charts to simplify ideas and engage the audience.
-- **Actionable Takeaways**: Conclude with recommendations or next steps.
-- **Authenticity**: Use storytelling to make the content engaging and relatable.
-- **Revise**: Edit for clarity and impact, removing unnecessary content.
-  
-## Report Content
+## Conclusion
 
-These are just examples, you can use any structure that is suitable for your project.
-
-### Case-1: Academic-Oriented Projects
-
-- **Introduction**: Provide an accessible overview and explain the motivation and importance of the research.
-   *Example*: "This study explores how climate change affects local ecosystems, vital for wildlife conservation."
-- **Objective**: Clearly define the research goal and relate it to real-world challenges.
-   *Example*: "We aim to analyze the effects of air pollution on public health in urban areas."
-- **Key Findings**: Present insights without technical terms, focusing on the impact.
-   *Example*: "Air pollution increases the risk of respiratory diseases by 20%."
-- **Methodology Overview**: Briefly explain relevant methods.
-   *Example*: "We analyzed air quality data from 50 cities and surveyed 10,000 residents."
-- **Visualizations**: Use simple graphs and infographics to convey findings.
-   *Example*: A map showing pollution levels and a bar chart of health risks.
-- **Societal Implications**: Highlight the broader impact.
-   *Example*: "This study highlights the need for better air quality policies."
-- **Call to Action**: Offer recommendations based on findings.
-   *Example*: "We recommend city planners invest in green spaces."
-- **Conclusion**: Recap the main findings and societal impact.
-   *Example*: "Understanding pollution's health impacts will help create healthier cities."
-
-### Case-2: Business-Oriented Projects
-
-- **Executive Summary**: Summarize key findings and their relevance to business goals.
-   *Example*: "This report predicts customer churn and offers strategies to reduce churn by 15%."
-- **Objective**: Define the problem or question addressed.
-   *Example*: "This project aims to identify the drivers of customer churn."
-- **Key Insights**: Present the most important, actionable insights.
-   *Example*: "Customers who interact with support twice within 30 days are 25% less likely to churn."
-- **Visualizations**: Use clear graphs to convey key insights.
-   *Example*: A bar chart showing churn likelihood based on engagement.
-- **Business Implications**: Explain how findings impact business outcomes and offer specific recommendations.
-   *Example*: "Focus retention efforts on low-engagement customers."
-- **Recommendations**: Provide clear, actionable steps with projections.
-   *Example*: "Implement an automated retention campaign, reducing churn by 10%."
-- **Conclusion**: Summarize findings and suggest next steps.
-   *Example*: "Addressing churn drivers can reduce loss and improve profitability."
-- **Appendix** (Optional): Additional charts or explanations for further insights.
-
-## Final Tips
-
-- **Simplicity**: Avoid jargon; focus on business-relevant insights.
-- **Visual Focus**: Prioritize charts and graphs over dense text.
-- **Emphasize Impact**: Always link data insights to business outcomes.
+In conclusion, while it is impossible to perfect the NBA draft, teams should maximize their chances at success because of the cost of not drafting the right player. It is important to use models on college stats as a second opinion, give less weight to combine testing, and work to properly value players at small schools.

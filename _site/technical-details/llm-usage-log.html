@@ -97,8 +97,8 @@ ul.task-list li input[type="checkbox"] {
 <span class="menu-text">Home</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../instructions/overview.html"> 
-<span class="menu-text">Instructions</span></a>
+    <a class="nav-link" href="../about.html"> 
+<span class="menu-text">About</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="../report/report.html"> 
@@ -155,9 +155,12 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#brainstorming" id="toc-brainstorming" class="nav-link active" data-scroll-target="#brainstorming">Brainstorming</a></li>
-  <li><a href="#writing" id="toc-writing" class="nav-link" data-scroll-target="#writing">Writing:</a></li>
-  <li><a href="#code" id="toc-code" class="nav-link" data-scroll-target="#code">Code:</a></li>
+  <li><a href="#brainstorming-and-planning" id="toc-brainstorming-and-planning" class="nav-link active" data-scroll-target="#brainstorming-and-planning">Brainstorming and planning</a></li>
+  <li><a href="#literature-review" id="toc-literature-review" class="nav-link" data-scroll-target="#literature-review">Literature review</a></li>
+  <li><a href="#code" id="toc-code" class="nav-link" data-scroll-target="#code">Code</a></li>
+  <li><a href="#explanations-of-concepts" id="toc-explanations-of-concepts" class="nav-link" data-scroll-target="#explanations-of-concepts">Explanations of concepts</a></li>
+  <li><a href="#writing" id="toc-writing" class="nav-link" data-scroll-target="#writing">Writing</a></li>
+  <li><a href="#website-formatting" id="toc-website-formatting" class="nav-link" data-scroll-target="#website-formatting">Website formatting</a></li>
   </ul>
 </nav>
     </div>
@@ -183,26 +186,52 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>This page can serve as a “catch-all” for LLM use cases that don’t involve content creation, such as reformatting your own ideas, commenting code that you wrote, or proofreading text, PDF summarization.</p>
-<p>LLM tools were used in the following way for the tasks below</p>
-<section id="brainstorming" class="level2">
-<h2 class="anchored" data-anchor-id="brainstorming">Brainstorming</h2>
+<p>I used Claude (Anthropic) for help throughout this project. The written analysis on each page is my own wording unless noted below. This log lists where an LLM was involved.</p>
+<section id="brainstorming-and-planning" class="level2">
+<h2 class="anchored" data-anchor-id="brainstorming-and-planning">Brainstorming and planning</h2>
 <ul>
-<li>To create the initial idea, LLM tools were used to brainstorm ideas and provide feedback and refine the project plan.</li>
+<li>Brainstormed project topics and narrowed to NBA draft “scouting mistakes.”</li>
+<li>Helped scope the project (NCAA D1 draftees, 2008–2022 drafts) and choose targets (PIE_4, STUCK, TIER).</li>
 </ul>
 </section>
-<section id="writing" class="level2">
-<h2 class="anchored" data-anchor-id="writing">Writing:</h2>
+<section id="literature-review" class="level2">
+<h2 class="anchored" data-anchor-id="literature-review">Literature review</h2>
 <ul>
-<li>Reformating text from bulleted lists into proses</li>
-<li>Proofreading</li>
-<li>Text summarization for literature review</li>
+<li>Found candidate sources.</li>
+<li>Generated BibTeX entries for references.bib, which I checked against the sources.</li>
 </ul>
 </section>
 <section id="code" class="level2">
-<h2 class="anchored" data-anchor-id="code">Code:</h2>
+<h2 class="anchored" data-anchor-id="code">Code</h2>
 <ul>
-<li>Code commenting and explanatory documentation</li>
+<li>Explained the nba_api and CollegeBasketballData (cbbd) APIs and provided starter code for the data collection calls.</li>
+<li>Debugged code.</li>
+<li>Provided code for plots and making visuals look good.</li>
+<li>Helped teach syntax.</li>
+<li>Explained error messages and why cells ran slowly.</li>
+</ul>
+</section>
+<section id="explanations-of-concepts" class="level2">
+<h2 class="anchored" data-anchor-id="explanations-of-concepts">Explanations of concepts</h2>
+<ul>
+<li>Explained methods and metrics I wrote about.</li>
+<li>Helped interpret confusing outputs.</li>
+</ul>
+</section>
+<section id="writing" class="level2">
+<h2 class="anchored" data-anchor-id="writing">Writing</h2>
+<ul>
+<li>Gave feedback on my drafts: typos, unclear claims, missing results, and statistical accuracy. I made the revisions myself.</li>
+<li>Built markdown tables from my outputs.</li>
+<li>Reformatted my data cleaning text into markdown headings.</li>
+<li>Built logs.</li>
+</ul>
+</section>
+<section id="website-formatting" class="level2">
+<h2 class="anchored" data-anchor-id="website-formatting">Website formatting</h2>
+<ul>
+<li>Moved my existing write-up text into the notebooks so each section sits next to its code (no wording changes).</li>
+<li>Helped fix .gitignore so data and the API key are not committed.</li>
 </ul>
 
 

@@ -3,7 +3,7 @@ title: "Winning the Draft: Can The Numbers Help NBA Teams Save Millions?"
 ---
 
 ## Motivation
-As soon as a player is drafted to the NBA, the team making the pick is on the hook for millions of dollars over multiple years. The 2026 rookie scale has the first overall pick making $66 million [Spotrac](https://www.spotrac.com/nba/cba/rookie-scale) over four years, given he is not released with the 30th pick's contract being worth up to $15 million. Teams cannot only factor in the cost of a contract. They must take into account the opportunity cost of missing out on a potential all star that can help them win a championship. More often than not, a player is passed over at least once and turns out to be better than those drafted before him. The goal of this project is to find any opportunities for teams to maximize their chances of hitting on their picks.
+As soon as a player is drafted to the NBA, the team making the pick is on the hook for millions of dollars over multiple years. The 2026 rookie scale has the first overall pick making $66 million ([Spotrac](https://www.spotrac.com/nba/cba/rookie-scale)) over four years, given he is not released with the 30th pick's contract being worth up to $15 million. Teams cannot only factor in the cost of a contract. They must take into account the opportunity cost of missing out on a potential all star that can help them win a championship. More often than not, a player is passed over at least once and turns out to be better than those drafted before him. The goal of this project is to find any opportunities for teams to maximize their chances of hitting on their picks.
 
 
 ### Literature review

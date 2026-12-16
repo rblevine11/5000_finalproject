@@ -23,10 +23,45 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 </style>
 
 
-<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.min.js" integrity="sha384-ZvpUoO/+PpLXR1lu4jmpXWu80pZlYUAfxl5NsBMWOEPSjUn/6Z/hRTt8+pR6L4N2" crossorigin="anonymous"></script><script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
 <script src="../../site_libs/quarto-nav/headroom.min.js"></script>
 <script src="../../site_libs/clipboard/clipboard.min.js"></script>
 <script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
@@ -71,6 +106,9 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Search"
   }
 }</script>
+<script src="https://cdn.jsdelivr.net/npm/requirejs@2.3.6/require.min.js" integrity="sha384-c9c+LnTbwQ3aujuU7ULEPVvgLs+Fn6fJUvIGTsuu1ZcCf11fiEubah0ttpca4ntM sha384-6V1/AdqZRWk1KAlWbKBlGhN7VG4iE/yAZcO6NZPMF8od0vukrvr0tg4qY6NSrItx" crossorigin="anonymous"></script>
+
+<script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
 
 
 </head>
@@ -97,8 +135,8 @@ ul.task-list li input[type="checkbox"] {
 <span class="menu-text">Home</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../../instructions/overview.html"> 
-<span class="menu-text">Instructions</span></a>
+    <a class="nav-link" href="../../about.html"> 
+<span class="menu-text">About</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="../../report/report.html"> 
@@ -155,12 +193,13 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#instructions" id="toc-instructions" class="nav-link active" data-scroll-target="#instructions">Instructions</a>
-  <ul class="collapse">
-  <li><a href="#suggested-page-structure" id="toc-suggested-page-structure" class="nav-link" data-scroll-target="#suggested-page-structure">Suggested page structure</a></li>
-  <li><a href="#what-to-address" id="toc-what-to-address" class="nav-link" data-scroll-target="#what-to-address">What to address</a></li>
-  </ul></li>
-  <li><a href="#code" id="toc-code" class="nav-link" data-scroll-target="#code">Code</a></li>
+  <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction">Introduction</a></li>
+  <li><a href="#univariate-analysis" id="toc-univariate-analysis" class="nav-link" data-scroll-target="#univariate-analysis">Univariate Analysis</a></li>
+  <li><a href="#draft-position-and-outcomes" id="toc-draft-position-and-outcomes" class="nav-link" data-scroll-target="#draft-position-and-outcomes">Draft Position and Outcomes</a></li>
+  <li><a href="#what-separates-the-tiers" id="toc-what-separates-the-tiers" class="nav-link" data-scroll-target="#what-separates-the-tiers">What Separates the Tiers</a></li>
+  <li><a href="#correlations" id="toc-correlations" class="nav-link" data-scroll-target="#correlations">Correlations</a></li>
+  <li><a href="#data-quality" id="toc-data-quality" class="nav-link" data-scroll-target="#data-quality">Data Quality</a></li>
+  <li><a href="#implications-for-modeling" id="toc-implications-for-modeling" class="nav-link" data-scroll-target="#implications-for-modeling">Implications for Modeling</a></li>
   </ul>
 </nav>
     </div>
@@ -186,99 +225,653 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<!-- After digesting the instructions, you can delete this cell, these are assignment instructions and do not need to be included in your final submission.  -->
-<section id="instructions" class="level1">
-<h1>Instructions</h1>
-<p><code>Note</code>: You should remove these instructions once you have read and understood them. They should not be included in your final submission.</p>
-<p><code>Remember:</code> Exactly what do you put on this page will be specific you your project and data. Some things might “make more sense” on one page rather than another, depending on your workflow. Organize your project in a logical way that makes the most sense to you.</p>
-<section id="suggested-page-structure" class="level2">
-<h2 class="anchored" data-anchor-id="suggested-page-structure">Suggested page structure</h2>
-<p>Here’s one suggested structure for organizing your technical pages. You can adjust this as needed:</p>
-<p><code>Audience</code>:Remember that these are written for a technical audience. Assume they have completed the DSAN program, but would appreciate refreshers of the important concepts.</p>
-<ul>
-<li><strong>Introduction and Motivation:</strong> Briefly outline your plan. What are you doing on this page, and why? Provide context and explain the goals of your analysis.</li>
-<li><strong>Overview of Methods:</strong> Give a concise explanation of the methods used. For example, if using K-Means clustering, describe what it is, how it works, the inputs and outputs, and key hyperparameters.</li>
-<li><strong>Code:</strong> Include the code you used to implement your workflow.</li>
-<li><strong>Summary and Interpretation of Results:</strong> Summarize your findings, interpret the results, and discuss their technical implications.</li>
-</ul>
+<section id="introduction" class="level2">
+<h2 class="anchored" data-anchor-id="introduction">Introduction</h2>
+<p>The goal of EDA is to find overall trends and useful statistics to pay attention to in the modeling process. I was hoping to see which traits in draft picks differ across NBA outcomes before modeling.</p>
 </section>
-<section id="what-to-address" class="level2">
-<h2 class="anchored" data-anchor-id="what-to-address">What to address</h2>
-<p>The following is a list of some of the things you should address on this page. This list is not exhaustive, and you should use your judgment to decide what is most relevant to your project.</p>
-<p>The <strong>EDA (Exploratory Data Analysis)</strong> tab in your portfolio serves as a crucial foundation for your project. It provides a thorough overview of the dataset, highlights patterns, identifies potential issues, and prepares the data for further analysis. Follow these instructions to document your EDA effectively:</p>
-<p>The goal of EDA is to gain a deeper understanding of the dataset and its relevance to your project’s objectives. It involves summarizing key data characteristics, identifying patterns, anomalies, and preparing for future analysis phases.</p>
-<p>Here are suggestions for things to include on this page</p>
-<p><strong>Univariate Analysis</strong>:</p>
-<ul>
-<li><strong>Numerical Variables</strong>:
-<ul>
-<li>Provide summary statistics (mean, median, standard deviation).</li>
-<li>Visualize distributions using histograms or density plots.</li>
-</ul></li>
-<li><strong>Categorical Variables</strong>:
-<ul>
-<li>Present frequency counts and visualize distributions using bar charts or pie charts.</li>
-</ul></li>
-<li><strong>Key Insights</strong>:
-<ul>
-<li>Highlight any notable trends or patterns observed.</li>
-</ul></li>
-</ul>
-<p><strong>Bivariate and Multivariate Analysis</strong>:</p>
-<ul>
-<li><strong>Correlation Analysis</strong>:
-<ul>
-<li>Analyze relationships between numerical variables using a correlation matrix.</li>
-<li>Visualize with heatmaps or pair plots and discuss any strong correlations.</li>
-</ul></li>
-<li><strong>Crosstabulations</strong>:
-<ul>
-<li>For categorical variables, use crosstabs to explore relationships and visualize them with grouped bar plots.</li>
-</ul></li>
-<li><strong>Feature Pairings</strong>:
-<ul>
-<li>Analyze relationships between key variables, particularly those related to your target.</li>
-<li>Visualize with scatter plots, box plots, or violin plots.</li>
-</ul></li>
-</ul>
-<p><strong>Data Distribution and Normalization</strong>:</p>
-<ul>
-<li><strong>Skewness and Kurtosis</strong>:</li>
-<li>Analyze and discuss the distribution of variables.</li>
-<li>Apply transformations (e.g., log transformation) if needed for skewed data.</li>
-<li><strong>Normalization</strong>:</li>
-<li>Apply normalization or scaling techniques (e.g., min-max scaling, z-score).</li>
-<li>Document and visualize the impact of normalization.</li>
-</ul>
-<p><strong>Statistical Insights</strong>:</p>
-<ul>
-<li>Conduct basic statistical tests (e.g., T-tests, ANOVA, chi-square) to explore relationships between variables.</li>
-<li>Summarize the statistical results and their implications for your analysis.</li>
-</ul>
-<p><strong>Data Visualization and Storytelling</strong>:</p>
-<ul>
-<li><strong>Visual Summary</strong>:</li>
-<li>Present key insights using charts and visualizations (e.g., Matplotlib, Seaborn, Plotly).</li>
-<li>Ensure all visualizations are well-labeled and easy to interpret.</li>
-<li><strong>Interactive Visualizations (Optional)</strong>:</li>
-<li>Include interactive elements (e.g., Plotly, Bokeh) to allow users to explore the data further.</li>
-</ul>
-<p><strong>Conclusions and Next Steps</strong>:</p>
-<ul>
-<li><strong>Summary of EDA Findings</strong>:</li>
-<li>Highlight the main takeaways from the EDA process (key trends, patterns, data quality issues).</li>
-<li><strong>Implications for Modeling</strong>:</li>
-<li>Discuss how your EDA informs the next steps in your project (e.g., feature selection, data transformations).</li>
-<li>Outline any further data cleaning or preparation required before moving into modeling.</li>
-</ul>
+<section id="univariate-analysis" class="level2">
+<h2 class="anchored" data-anchor-id="univariate-analysis">Univariate Analysis</h2>
+<p>Most features seem to be roughly symmetric according to skew and kurtosis, so I did not transform any. Assists per 40 was the only stat that was heavily right skewed but the standardizing and Lasso handle it for the linear model. 69% of players were still in the NBA in year four (STUCK). The tiers are relatively balanced with 272 starters, 254 rotation, and 176 bench. Guards are the largest group with 316, then wings with 217 and finally bigs at 130. This is an imperfect sorting process with players marked with two positions such as G-F counted as just their first one (G). 39 players had no listed position, but none of them have a PIE value, so this doesn’t affect later steps.</p>
+<div id="cell-3" class="cell" data-execution_count="2">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> seaborn <span class="im">as</span> sns</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> pd.read_csv(<span class="st">"../../data/processed-data/draft_model_table.csv"</span>)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">3</span>, figsize<span class="op">=</span>(<span class="dv">14</span>, <span class="dv">4</span>))</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>sns.histplot(df[<span class="st">"MPG_4"</span>], bins<span class="op">=</span><span class="dv">30</span>, ax<span class="op">=</span>axes[<span class="dv">0</span>])</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">0</span>].<span class="bu">set</span>(title<span class="op">=</span><span class="st">"Minutes per game, first 4 NBA seasons"</span>, xlabel<span class="op">=</span><span class="st">"MPG"</span>)</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>df[<span class="st">"STUCK"</span>].<span class="bu">map</span>({<span class="dv">1</span>: <span class="st">"Lasted 4 seasons"</span>, <span class="dv">0</span>: <span class="st">"Did not"</span>}).value_counts().plot.bar(ax<span class="op">=</span>axes[<span class="dv">1</span>], rot<span class="op">=</span><span class="dv">0</span>)</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>].<span class="bu">set</span>(title<span class="op">=</span><span class="st">"Binary target"</span>, ylabel<span class="op">=</span><span class="st">"Players"</span>)</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>df[<span class="st">"TIER"</span>].value_counts().reindex([<span class="st">"Bench"</span>, <span class="st">"Rotation"</span>, <span class="st">"Starter"</span>]).plot.bar(ax<span class="op">=</span>axes[<span class="dv">2</span>], rot<span class="op">=</span><span class="dv">0</span>)</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">2</span>].<span class="bu">set</span>(title<span class="op">=</span><span class="st">"Multiclass target"</span>, ylabel<span class="op">=</span><span class="st">"Players"</span>)</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-2-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<div id="cell-4" class="cell" data-execution_count="3">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>key <span class="op">=</span> [<span class="st">"AGE_AT_DRAFT"</span>, <span class="st">"PORPAG"</span>, <span class="st">"PTS_40"</span>, <span class="st">"REB_40"</span>, <span class="st">"AST_40"</span>, <span class="st">"MPG_4"</span>, <span class="st">"PIE_4"</span>, <span class="st">"OVERALL_PICK"</span>]</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>stats_tbl <span class="op">=</span> df[key].describe().T[[<span class="st">"mean"</span>, <span class="st">"50%"</span>, <span class="st">"std"</span>, <span class="st">"min"</span>, <span class="st">"max"</span>]]</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>stats_tbl[<span class="st">"skew"</span>] <span class="op">=</span> df[key].skew()</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>stats_tbl[<span class="st">"kurtosis"</span>] <span class="op">=</span> df[key].kurt()</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>stats_tbl.<span class="bu">round</span>(<span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="3">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">mean</th>
+<th data-quarto-table-cell-role="th">50%</th>
+<th data-quarto-table-cell-role="th">std</th>
+<th data-quarto-table-cell-role="th">min</th>
+<th data-quarto-table-cell-role="th">max</th>
+<th data-quarto-table-cell-role="th">skew</th>
+<th data-quarto-table-cell-role="th">kurtosis</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">AGE_AT_DRAFT</th>
+<td>21.712</td>
+<td>22.000</td>
+<td>1.419</td>
+<td>19.000</td>
+<td>28.000</td>
+<td>0.129</td>
+<td>-0.389</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">PORPAG</th>
+<td>3.460</td>
+<td>3.400</td>
+<td>1.422</td>
+<td>-0.200</td>
+<td>7.900</td>
+<td>0.191</td>
+<td>-0.091</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">PTS_40</th>
+<td>19.594</td>
+<td>19.436</td>
+<td>3.955</td>
+<td>6.950</td>
+<td>34.026</td>
+<td>0.258</td>
+<td>0.504</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">REB_40</th>
+<td>8.236</td>
+<td>7.899</td>
+<td>3.275</td>
+<td>2.860</td>
+<td>18.487</td>
+<td>0.419</td>
+<td>-0.665</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">AST_40</th>
+<td>3.126</td>
+<td>2.627</td>
+<td>1.886</td>
+<td>0.198</td>
+<td>11.850</td>
+<td>1.153</td>
+<td>1.225</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">MPG_4</th>
+<td>16.952</td>
+<td>16.983</td>
+<td>9.274</td>
+<td>0.000</td>
+<td>36.815</td>
+<td>-0.014</td>
+<td>-0.809</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">PIE_4</th>
+<td>0.087</td>
+<td>0.087</td>
+<td>0.024</td>
+<td>0.028</td>
+<td>0.176</td>
+<td>0.354</td>
+<td>0.365</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">OVERALL_PICK</th>
+<td>29.268</td>
+<td>29.000</td>
+<td>17.111</td>
+<td>1.000</td>
+<td>60.000</td>
+<td>0.068</td>
+<td>-1.177</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<div id="cell-5" class="cell" data-execution_count="7">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">4</span>, figsize<span class="op">=</span>(<span class="dv">16</span>, <span class="dv">4</span>))</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> ax, col <span class="kw">in</span> <span class="bu">zip</span>(axes, [<span class="st">"PIE_4"</span>, <span class="st">"AGE_AT_DRAFT"</span>, <span class="st">"PORPAG"</span>, <span class="st">"OVERALL_PICK"</span>]):</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    sns.histplot(df[col].dropna(), bins<span class="op">=</span><span class="dv">30</span>, ax<span class="op">=</span>ax)</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    ax.<span class="bu">set</span>(title<span class="op">=</span>col, xlabel<span class="op">=</span><span class="st">""</span>)</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-4-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<div id="cell-6" class="cell" data-execution_count="16">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">3</span>, figsize<span class="op">=</span>(<span class="dv">15</span>, <span class="dv">4</span>))</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>df[<span class="st">"TIER"</span>].value_counts().plot.bar(ax<span class="op">=</span>axes[<span class="dv">0</span>], rot<span class="op">=</span><span class="dv">0</span>, title<span class="op">=</span><span class="st">"Outcome tier"</span>)</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>df[<span class="st">"POS3"</span>].value_counts().plot.bar(ax<span class="op">=</span>axes[<span class="dv">1</span>], rot<span class="op">=</span><span class="dv">0</span>, title<span class="op">=</span><span class="st">"Position group"</span>)</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>df[<span class="st">"conference"</span>].value_counts().head(<span class="dv">10</span>).plot.bar(ax<span class="op">=</span>axes[<span class="dv">2</span>], rot<span class="op">=</span><span class="dv">45</span>, title<span class="op">=</span><span class="st">"Top 10 conferences"</span>)</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-5-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
 </section>
+<section id="draft-position-and-outcomes" class="level2">
+<h2 class="anchored" data-anchor-id="draft-position-and-outcomes">Draft Position and Outcomes</h2>
+<p>Pick vs PIE had a correlation of -0.27 compared to -0.68 of pick vs minutes. Draft slot strongly correlated with how much a player plays but only weakly correlates for how well he plays per minute. 95% of top 5 picks were starters based off of minutes and that falls off heavily once you get to the second round. This is also likely because the higher a team picks, usually the worse they are so rookies are able to contribute from the jump. Looking at minutes alone, the biggest steals were late picks such as Isaiah Thomas (#60), and the biggest busts included Anthony Bennett (#1).</p>
+<div id="cell-8" class="cell" data-execution_count="9">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">8</span>, <span class="dv">5</span>))</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>sns.regplot(data<span class="op">=</span>df, x<span class="op">=</span><span class="st">"OVERALL_PICK"</span>, y<span class="op">=</span><span class="st">"PIE_4"</span>, lowess<span class="op">=</span><span class="va">True</span>,</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>            scatter_kws<span class="op">=</span>{<span class="st">"alpha"</span>: <span class="fl">0.4</span>}, line_kws<span class="op">=</span>{<span class="st">"color"</span>: <span class="st">"red"</span>}, ax<span class="op">=</span>ax)</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>ax.<span class="bu">set</span>(title<span class="op">=</span><span class="st">"Pick Number vs 4 Year PIE"</span>,</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>       xlabel<span class="op">=</span><span class="st">"Overall pick"</span>, ylabel<span class="op">=</span><span class="st">"NBA PIE (first 4 seasons, 500+ min)"</span>)</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>plt.show()</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Correlation, pick vs PIE:"</span>, df[<span class="st">"OVERALL_PICK"</span>].corr(df[<span class="st">"PIE_4"</span>], method<span class="op">=</span><span class="st">"spearman"</span>).<span class="bu">round</span>(<span class="dv">2</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-6-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Correlation, pick vs PIE: -0.27</code></pre>
+</div>
+</div>
+<div id="cell-9" class="cell" data-execution_count="9">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> statsmodels.api <span class="im">as</span> sm</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>trend <span class="op">=</span> sm.nonparametric.lowess(df[<span class="st">"MPG_4"</span>], df[<span class="st">"OVERALL_PICK"</span>], return_sorted<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>df[<span class="st">"MPG_OVER_SLOT"</span>] <span class="op">=</span> df[<span class="st">"MPG_4"</span>] <span class="op">-</span> trend </span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>cols <span class="op">=</span> [<span class="st">"PLAYER_NAME"</span>, <span class="st">"DRAFT_YEAR"</span>, <span class="st">"OVERALL_PICK"</span>, <span class="st">"MPG_4"</span>, <span class="st">"MPG_OVER_SLOT"</span>]</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Biggest steals:"</span>)</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>display(df.nlargest(<span class="dv">10</span>, <span class="st">"MPG_OVER_SLOT"</span>)[cols].<span class="bu">round</span>(<span class="dv">1</span>))</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Biggest busts:"</span>)</span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>display(df.nsmallest(<span class="dv">10</span>, <span class="st">"MPG_OVER_SLOT"</span>)[cols].<span class="bu">round</span>(<span class="dv">1</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Biggest steals:</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">PLAYER_NAME</th>
+<th data-quarto-table-cell-role="th">DRAFT_YEAR</th>
+<th data-quarto-table-cell-role="th">OVERALL_PICK</th>
+<th data-quarto-table-cell-role="th">MPG_4</th>
+<th data-quarto-table-cell-role="th">MPG_OVER_SLOT</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">247</th>
+<td>Isaiah Thomas</td>
+<td>2011</td>
+<td>60</td>
+<td>28.3</td>
+<td>22.8</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">151</th>
+<td>Chandler Parsons</td>
+<td>2011</td>
+<td>38</td>
+<td>34.2</td>
+<td>20.5</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">437</th>
+<td>Josh Richardson</td>
+<td>2015</td>
+<td>40</td>
+<td>30.7</td>
+<td>17.8</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">688</th>
+<td>Khris Middleton</td>
+<td>2012</td>
+<td>39</td>
+<td>30.6</td>
+<td>17.3</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">194</th>
+<td>Dillon Brooks</td>
+<td>2017</td>
+<td>45</td>
+<td>28.3</td>
+<td>17.2</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">207</th>
+<td>Jordan Clarkson</td>
+<td>2014</td>
+<td>46</td>
+<td>27.6</td>
+<td>16.9</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">391</th>
+<td>Herbert Jones</td>
+<td>2021</td>
+<td>35</td>
+<td>30.2</td>
+<td>15.5</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">203</th>
+<td>Marcus Thornton</td>
+<td>2009</td>
+<td>43</td>
+<td>26.6</td>
+<td>14.8</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">183</th>
+<td>Monte Morris</td>
+<td>2017</td>
+<td>51</td>
+<td>23.6</td>
+<td>14.7</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">587</th>
+<td>Ayo Dosunmu</td>
+<td>2021</td>
+<td>38</td>
+<td>28.0</td>
+<td>14.3</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Biggest busts:</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">PLAYER_NAME</th>
+<th data-quarto-table-cell-role="th">DRAFT_YEAR</th>
+<th data-quarto-table-cell-role="th">OVERALL_PICK</th>
+<th data-quarto-table-cell-role="th">MPG_4</th>
+<th data-quarto-table-cell-role="th">MPG_OVER_SLOT</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">500</th>
+<td>Royce White</td>
+<td>2012</td>
+<td>16</td>
+<td>3.0</td>
+<td>-18.6</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">237</th>
+<td>Hasheem Thabeet</td>
+<td>2009</td>
+<td>2</td>
+<td>10.8</td>
+<td>-18.2</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">631</th>
+<td>Anthony Bennett</td>
+<td>2013</td>
+<td>1</td>
+<td>12.6</td>
+<td>-16.9</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">128</th>
+<td>Cole Aldrich</td>
+<td>2010</td>
+<td>11</td>
+<td>7.6</td>
+<td>-16.5</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">173</th>
+<td>Joe Alexander</td>
+<td>2008</td>
+<td>8</td>
+<td>11.1</td>
+<td>-14.6</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">241</th>
+<td>Terrico White</td>
+<td>2010</td>
+<td>36</td>
+<td>0.0</td>
+<td>-14.4</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">257</th>
+<td>Tyler Lydon</td>
+<td>2017</td>
+<td>24</td>
+<td>3.7</td>
+<td>-14.3</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">47</th>
+<td>DeAndre Daniels</td>
+<td>2014</td>
+<td>37</td>
+<td>0.0</td>
+<td>-14.0</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">515</th>
+<td>Thomas Robinson</td>
+<td>2012</td>
+<td>5</td>
+<td>13.7</td>
+<td>-13.6</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">469</th>
+<td>Johnny Davis</td>
+<td>2022</td>
+<td>10</td>
+<td>11.4</td>
+<td>-13.3</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<div id="cell-10" class="cell" data-execution_count="10">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>bins <span class="op">=</span> [<span class="dv">0</span>, <span class="dv">5</span>, <span class="dv">14</span>, <span class="dv">30</span>, <span class="dv">45</span>, <span class="dv">60</span>]</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>labels <span class="op">=</span> [<span class="st">"Top 5"</span>, <span class="st">"6-14 (lottery)"</span>, <span class="st">"15-30"</span>, <span class="st">"31-45"</span>, <span class="st">"46-60"</span>]</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>df[<span class="st">"PICK_RANGE"</span>] <span class="op">=</span> pd.cut(df[<span class="st">"OVERALL_PICK"</span>], bins<span class="op">=</span>bins, labels<span class="op">=</span>labels)</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>pd.crosstab(df[<span class="st">"PICK_RANGE"</span>], df[<span class="st">"TIER"</span>], normalize<span class="op">=</span><span class="st">"index"</span>)[[<span class="st">"Bench"</span>,<span class="st">"Rotation"</span>,<span class="st">"Starter"</span>]].plot.bar(stacked<span class="op">=</span><span class="va">True</span>, rot<span class="op">=</span><span class="dv">0</span>)</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">"Outcome tier by draft range"</span>)</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">"Share of players"</span>)</span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-8-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
 </section>
-<section id="code" class="level1">
-<h1>Code</h1>
-<p>Provide the source code used for this section of the project here.</p>
-<p>If you’re using a package for code organization, you can import it at this point. However, make sure that the <strong>actual workflow steps</strong>—including data processing, analysis, and other key tasks—are conducted and clearly demonstrated on this page. The goal is to show the technical flow of your project, highlighting how the code is executed to achieve your results.</p>
-<p>If relevant, link to additional documentation or external references that explain any complex components. This section should give readers a clear view of how the project is implemented from a technical perspective.</p>
-<p>Remember, this page is a technical narrative, NOT just a notebook with a collection of code cells, include in-line Prose, to describe what is going on.</p>
+<section id="what-separates-the-tiers" class="level2">
+<h2 class="anchored" data-anchor-id="what-separates-the-tiers">What Separates the Tiers</h2>
+<p>I used Kruskal-Wallis tests to see if the continuous variables differed across the three tiers of starter, rotation, and bench. It compares rankings instead of means, so outliers don’t affect it as much. Age (H = 70.3) separates the tiers the most, then recruiting rating (33.5), and points over replacement per adjusted game (PORPAG, 24.0). How efficient a player is (eFG%) doesn’t have any significant difference (p = .37). A player’s bio and production matters more than efficiency. Starters were drafted a year younger than bench players (21.2 vs 22.3). 54% of one-and-dones become starter compared with 23% four-year players. Most players that leave college after one year tend to make that decision because they are good enough and are highly regarded, otherwise they will stay in college to try to raise their draft stock. Players who stuck were younger at the time of the draft than those who did not according to t-tests run (t = −7.8). This is also an indication of teams sticking it out with younger guys because of their belief of their higher ceiling for development.</p>
+<div id="cell-12" class="cell" data-execution_count="6">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">2</span>, <span class="dv">3</span>, figsize<span class="op">=</span>(<span class="dv">15</span>, <span class="dv">8</span>))</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> ax, col <span class="kw">in</span> <span class="bu">zip</span>(axes.flat, [<span class="st">"AGE_AT_DRAFT"</span>, <span class="st">"COLLEGE_SEASONS"</span>, <span class="st">"PORPAG"</span>,</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>                               <span class="st">"WINGSPAN"</span>, <span class="st">"effectiveFieldGoalPct"</span>, <span class="st">"rating"</span>]):</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>    sns.boxplot(data<span class="op">=</span>df, x<span class="op">=</span><span class="st">"TIER"</span>, y<span class="op">=</span>col, order<span class="op">=</span>[<span class="st">"Bench"</span>, <span class="st">"Rotation"</span>, <span class="st">"Starter"</span>], ax<span class="op">=</span>ax)</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>    ax.<span class="bu">set</span>(title<span class="op">=</span>col, xlabel<span class="op">=</span><span class="st">""</span>)</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-9-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<div id="cell-13" class="cell" data-execution_count="7">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy <span class="im">import</span> stats</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> col <span class="kw">in</span> [<span class="st">"AGE_AT_DRAFT"</span>, <span class="st">"PORPAG"</span>, <span class="st">"WINGSPAN"</span>, <span class="st">"effectiveFieldGoalPct"</span>, <span class="st">"rating"</span>]:</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>    groups <span class="op">=</span> [g[col].dropna() <span class="cf">for</span> _, g <span class="kw">in</span> df.groupby(<span class="st">"TIER"</span>)]</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>    h, p <span class="op">=</span> stats.kruskal(<span class="op">*</span>groups)</span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>col<span class="sc">:20s}</span><span class="ss"> H=</span><span class="sc">{</span>h<span class="sc">:6.1f}</span><span class="ss">  p=</span><span class="sc">{</span>p<span class="sc">:.4f}</span><span class="ss">"</span>)</span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"</span><span class="ch">\n</span><span class="st">"</span>)</span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a>stuck, not_stuck <span class="op">=</span> df.loc[df.STUCK <span class="op">==</span> <span class="dv">1</span>, <span class="st">"AGE_AT_DRAFT"</span>], df.loc[df.STUCK <span class="op">==</span> <span class="dv">0</span>, <span class="st">"AGE_AT_DRAFT"</span>]</span>
+<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(stats.ttest_ind(stuck, not_stuck, equal_var<span class="op">=</span><span class="va">False</span>))</span>
+<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-13"><a href="#cb12-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"</span><span class="ch">\n</span><span class="st">"</span>)</span>
+<span id="cb12-14"><a href="#cb12-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-15"><a href="#cb12-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(df[<span class="st">"conference"</span>].unique())   <span class="co"># check exact names first</span></span>
+<span id="cb12-16"><a href="#cb12-16" aria-hidden="true" tabindex="-1"></a>power <span class="op">=</span> [<span class="st">"ACC"</span>, <span class="st">"Big 12"</span>, <span class="st">"Big East"</span>, <span class="st">"Big Ten"</span>, <span class="st">"SEC"</span>, <span class="st">"Pac-12"</span>]</span>
+<span id="cb12-17"><a href="#cb12-17" aria-hidden="true" tabindex="-1"></a>table <span class="op">=</span> pd.crosstab(df[<span class="st">"conference"</span>].isin(power), df[<span class="st">"STUCK"</span>])</span>
+<span id="cb12-18"><a href="#cb12-18" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(table)</span>
+<span id="cb12-19"><a href="#cb12-19" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(stats.chi2_contingency(table)[:<span class="dv">2</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>AGE_AT_DRAFT         H=  70.3  p=0.0000
+PORPAG               H=  24.0  p=0.0000
+WINGSPAN             H=   7.2  p=0.0278
+effectiveFieldGoalPct H=   2.0  p=0.3656
+rating               H=  33.5  p=0.0000
+
+
+TtestResult(statistic=np.float64(-7.802112707487928), pvalue=np.float64(4.489177796215046e-14), df=np.float64(438.97071741639206))
+
+
+&lt;StringArray&gt;
+[     'Big East',        'Big 12',       'Big Ten',          'CUSA',
+           'ACC',           'SEC',      'American',           'WCC',
+        'Pac-12',       'Horizon',         'SoCon',          'A-10',
+ 'Mountain West',           'MVC',      'Sun Belt',           'CAA',
+           'OVC',        'Summit',           'UAC',           'MAC',
+         'Metro',       'Big Sky',           'NEC',      'Big West',
+           'Ivy',          'MEAC',       'Patriot',     'Southland',
+          'SWAC']
+Length: 29, dtype: str
+STUCK         0    1
+conference          
+False        50   89
+True        170  393
+(np.float64(1.470306875892534), np.float64(0.22529728184427625))</code></pre>
+</div>
+</div>
+<div id="cell-14" class="cell" data-execution_count="8">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>summary <span class="op">=</span> df.groupby(<span class="st">"TIER"</span>).agg(</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>    players<span class="op">=</span>(<span class="st">"PERSON_ID"</span>, <span class="st">"count"</span>),</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>    mean_age<span class="op">=</span>(<span class="st">"AGE_AT_DRAFT"</span>, <span class="st">"mean"</span>),</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>    mean_porpag<span class="op">=</span>(<span class="st">"PORPAG"</span>, <span class="st">"mean"</span>),</span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>    mean_rating<span class="op">=</span>(<span class="st">"rating"</span>, <span class="st">"mean"</span>),</span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>    median_stars<span class="op">=</span>(<span class="st">"stars"</span>, <span class="st">"median"</span>),</span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>).<span class="bu">round</span>(<span class="dv">2</span>)</span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a>summary</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="8">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">players</th>
+<th data-quarto-table-cell-role="th">mean_age</th>
+<th data-quarto-table-cell-role="th">mean_porpag</th>
+<th data-quarto-table-cell-role="th">mean_rating</th>
+<th data-quarto-table-cell-role="th">median_stars</th>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">TIER</th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Bench</th>
+<td>176</td>
+<td>22.33</td>
+<td>3.16</td>
+<td>0.96</td>
+<td>4.0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Rotation</th>
+<td>254</td>
+<td>21.82</td>
+<td>3.33</td>
+<td>0.95</td>
+<td>4.0</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Starter</th>
+<td>272</td>
+<td>21.21</td>
+<td>3.78</td>
+<td>0.97</td>
+<td>5.0</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<div id="cell-15" class="cell" data-execution_count="18">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>pd.crosstab(df[<span class="st">"COLLEGE_SEASONS"</span>], df[<span class="st">"TIER"</span>], normalize<span class="op">=</span><span class="st">"index"</span>)[[<span class="st">"Bench"</span>, <span class="st">"Rotation"</span>, <span class="st">"Starter"</span>]].plot.bar(stacked<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">"Outcome tier by years in college"</span>)</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">"Share of players"</span>)</span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-12-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<div id="cell-16" class="cell" data-execution_count="12">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>df[<span class="st">"APE_INDEX"</span>] <span class="op">=</span> df[<span class="st">"WINGSPAN"</span>] <span class="op">-</span> df[<span class="st">"HEIGHT_WO_SHOES"</span>]</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>sns.boxplot(data<span class="op">=</span>df, x<span class="op">=</span><span class="st">"TIER"</span>, y<span class="op">=</span><span class="st">"APE_INDEX"</span>, order<span class="op">=</span>[<span class="st">"Bench"</span>,<span class="st">"Rotation"</span>,<span class="st">"Starter"</span>])</span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-13-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="correlations" class="level2">
+<h2 class="anchored" data-anchor-id="correlations">Correlations</h2>
+<p>Looking at the heatmap to find correlations of feature pairs, I tried to remove any redundant ones. Some key ones included: stars/rating .93, TS%/eFG% .92, height/reach .91. That is also why I used PCA on the combine in the unsupervised learning section and Lasso/Ridge in the supervised learning section.</p>
+<div id="cell-18" class="cell" data-execution_count="5">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>num <span class="op">=</span> df.select_dtypes(<span class="st">"number"</span>).drop(columns<span class="op">=</span>[<span class="st">"PERSON_ID"</span>, <span class="st">"athleteId"</span>, <span class="st">"AGE_IMPUTED"</span>,</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>                                               <span class="st">"GP_4"</span>, <span class="st">"MIN_4"</span>, <span class="st">"N_SEASONS_4"</span>], errors<span class="op">=</span><span class="st">"ignore"</span>)</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>corr <span class="op">=</span> num.corr(method<span class="op">=</span><span class="st">"spearman"</span>)</span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">14</span>, <span class="dv">12</span>))</span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>sns.heatmap(corr, cmap<span class="op">=</span><span class="st">"coolwarm"</span>, center<span class="op">=</span><span class="dv">0</span>, vmin<span class="op">=-</span><span class="dv">1</span>, vmax<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">"Spearman correlations between features and targets"</span>)</span>
+<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a>plt.show()</span>
+<span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-10"><a href="#cb17-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Find most correlated stats</span></span>
+<span id="cb17-11"><a href="#cb17-11" aria-hidden="true" tabindex="-1"></a>pairs <span class="op">=</span> corr.where(<span class="kw">lambda</span> m: (m.<span class="bu">abs</span>() <span class="op">&gt;</span> <span class="fl">0.8</span>) <span class="op">&amp;</span> (m.<span class="bu">abs</span>() <span class="op">&lt;</span> <span class="dv">1</span>)).stack().drop_duplicates()</span>
+<span id="cb17-12"><a href="#cb17-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(pairs.sort_values(ascending<span class="op">=</span><span class="va">False</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-14-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>stars                   rating                   0.927307
+trueShootingPct         effectiveFieldGoalPct    0.916710
+HEIGHT_WO_SHOES         STANDING_REACH           0.914013
+WINGSPAN                STANDING_REACH           0.894071
+assistsTurnoverRatio    AST_40                   0.870258
+AGE_AT_DRAFT            COLLEGE_SEASONS          0.866700
+ROUND_NUMBER            OVERALL_PICK             0.864604
+usage                   PTS_40                   0.859004
+STANDING_VERTICAL_LEAP  MAX_VERTICAL_LEAP        0.831428
+HEIGHT_WO_SHOES         WINGSPAN                 0.821862
+stars                   ranking                 -0.916704
+rating                  ranking                 -0.990006
+DRAFT_YEAR              DRAFT_YEAR                    NaN
+dtype: float64</code></pre>
+</div>
+</div>
+</section>
+<section id="data-quality" class="level2">
+<h2 class="anchored" data-anchor-id="data-quality">Data Quality</h2>
+<p>63% of top-5 picks skipped the athletic tests while only 20-33% of the later picks skipped it. The NBA did not make this mandatory until 2024, outside of my data range (<a href="https://www.espn.com/nba/story/_/id/36224467/nba-nbpa-memo-outlines-new-nba-draft-selection-requirements">ESPN</a>). Missing combine data is tied to draft position.</p>
+<div id="cell-20" class="cell" data-execution_count="11">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>df[<span class="st">"SKIPPED_TESTS"</span>] <span class="op">=</span> df[<span class="st">"MAX_VERTICAL_LEAP"</span>].isna()</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(df.groupby(<span class="st">"PICK_RANGE"</span>)[<span class="st">"SKIPPED_TESTS"</span>].mean().<span class="bu">round</span>(<span class="dv">2</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>PICK_RANGE
+Top 5             0.63
+6-14 (lottery)    0.44
+15-30             0.32
+31-45             0.20
+46-60             0.33
+Name: SKIPPED_TESTS, dtype: float64</code></pre>
+</div>
+</div>
+</section>
+<section id="implications-for-modeling" class="level2">
+<h2 class="anchored" data-anchor-id="implications-for-modeling">Implications for Modeling</h2>
+<p>Age goes into every model as well as interactions with certain stats. The production stats matter and not as much the efficiency. Because of redundant features, regularization and PCA are needed. Missing stats from the combine will be need to be handled with imputation.</p>
 
 
 </section>

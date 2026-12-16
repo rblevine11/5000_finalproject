@@ -23,10 +23,45 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 </style>
 
 
-<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.min.js" integrity="sha384-ZvpUoO/+PpLXR1lu4jmpXWu80pZlYUAfxl5NsBMWOEPSjUn/6Z/hRTt8+pR6L4N2" crossorigin="anonymous"></script><script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
 <script src="../../site_libs/quarto-nav/headroom.min.js"></script>
 <script src="../../site_libs/clipboard/clipboard.min.js"></script>
 <script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
@@ -71,6 +106,9 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Search"
   }
 }</script>
+<script src="https://cdn.jsdelivr.net/npm/requirejs@2.3.6/require.min.js" integrity="sha384-c9c+LnTbwQ3aujuU7ULEPVvgLs+Fn6fJUvIGTsuu1ZcCf11fiEubah0ttpca4ntM sha384-6V1/AdqZRWk1KAlWbKBlGhN7VG4iE/yAZcO6NZPMF8od0vukrvr0tg4qY6NSrItx" crossorigin="anonymous"></script>
+
+<script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
 
 
 </head>
@@ -97,8 +135,8 @@ ul.task-list li input[type="checkbox"] {
 <span class="menu-text">Home</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../../instructions/overview.html"> 
-<span class="menu-text">Instructions</span></a>
+    <a class="nav-link" href="../../about.html"> 
+<span class="menu-text">About</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="../../report/report.html"> 
@@ -155,18 +193,32 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#instructions" id="toc-instructions" class="nav-link active" data-scroll-target="#instructions">Instructions</a>
-  <ul class="collapse">
-  <li><a href="#suggested-page-structure" id="toc-suggested-page-structure" class="nav-link" data-scroll-target="#suggested-page-structure">Suggested page structure</a></li>
-  <li><a href="#what-to-address" id="toc-what-to-address" class="nav-link" data-scroll-target="#what-to-address">What to address</a></li>
-  <li><a href="#data-preprocessing" id="toc-data-preprocessing" class="nav-link" data-scroll-target="#data-preprocessing">Data Preprocessing</a></li>
-  <li><a href="#model-selection" id="toc-model-selection" class="nav-link" data-scroll-target="#model-selection">Model Selection</a></li>
+  <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction">Introduction</a></li>
+  <li><a href="#preprocessing" id="toc-preprocessing" class="nav-link" data-scroll-target="#preprocessing">Preprocessing</a></li>
   <li><a href="#training-and-testing-strategy" id="toc-training-and-testing-strategy" class="nav-link" data-scroll-target="#training-and-testing-strategy">Training and Testing Strategy</a></li>
-  <li><a href="#model-evaluation-metrics" id="toc-model-evaluation-metrics" class="nav-link" data-scroll-target="#model-evaluation-metrics">Model Evaluation Metrics</a></li>
+  <li><a href="#feature-selection" id="toc-feature-selection" class="nav-link" data-scroll-target="#feature-selection">Feature Selection</a></li>
+  <li><a href="#regression-pie_4" id="toc-regression-pie_4" class="nav-link" data-scroll-target="#regression-pie_4">Regression: PIE_4</a></li>
+  <li><a href="#binary-classification-stuck" id="toc-binary-classification-stuck" class="nav-link" data-scroll-target="#binary-classification-stuck">Binary Classification: STUCK</a></li>
+  <li><a href="#multi-class-classification-tier" id="toc-multi-class-classification-tier" class="nav-link" data-scroll-target="#multi-class-classification-tier">Multi-class Classification: TIER</a></li>
+  <li><a href="#do-combine-measurements-add-value" id="toc-do-combine-measurements-add-value" class="nav-link" data-scroll-target="#do-combine-measurements-add-value">Do Combine Measurements Add Value?</a>
+  <ul class="collapse">
+  <li><a href="#setup" id="toc-setup" class="nav-link" data-scroll-target="#setup">Setup</a></li>
   <li><a href="#results" id="toc-results" class="nav-link" data-scroll-target="#results">Results</a></li>
   <li><a href="#discussion" id="toc-discussion" class="nav-link" data-scroll-target="#discussion">Discussion</a></li>
   </ul></li>
-  <li><a href="#code" id="toc-code" class="nav-link" data-scroll-target="#code">Code</a></li>
+  <li><a href="#scouting-mistakes" id="toc-scouting-mistakes" class="nav-link" data-scroll-target="#scouting-mistakes">Scouting Mistakes</a>
+  <ul class="collapse">
+  <li><a href="#setup-1" id="toc-setup-1" class="nav-link" data-scroll-target="#setup-1">Setup</a></li>
+  <li><a href="#results-1" id="toc-results-1" class="nav-link" data-scroll-target="#results-1">Results</a></li>
+  <li><a href="#interpretation" id="toc-interpretation" class="nav-link" data-scroll-target="#interpretation">Interpretation</a></li>
+  </ul></li>
+  <li><a href="#conference-strength" id="toc-conference-strength" class="nav-link" data-scroll-target="#conference-strength">Conference Strength</a>
+  <ul class="collapse">
+  <li><a href="#setup-2" id="toc-setup-2" class="nav-link" data-scroll-target="#setup-2">Setup</a></li>
+  <li><a href="#results-2" id="toc-results-2" class="nav-link" data-scroll-target="#results-2">Results</a></li>
+  <li><a href="#interpretation-1" id="toc-interpretation-1" class="nav-link" data-scroll-target="#interpretation-1">Interpretation</a></li>
+  </ul></li>
+  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary">Summary</a></li>
   </ul>
 </nav>
     </div>
@@ -192,80 +244,1114 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<!-- After digesting the instructions, you can delete this cell, these are assignment instructions and do not need to be included in your final submission.  -->
-<section id="instructions" class="level1">
-<h1>Instructions</h1>
-<p><code>Note</code>: You should remove these instruction once you have read and understood them. They should not be included in your final submission.</p>
-<p><code>Remember:</code> Exactly what do you put on this page will be specific you your project and data. Some things might “make more sense” on one page rather than another, depending on your workflow. Organize your project in a logical way that makes the most sense to you.</p>
-<section id="suggested-page-structure" class="level2">
-<h2 class="anchored" data-anchor-id="suggested-page-structure">Suggested page structure</h2>
-<p>Here’s one suggested structure for organizing your technical pages. You can adjust this as needed:</p>
-<p><code>Audience</code>:Remember that these are written for a technical audience. Assume they have completed the DSAN program, but would appreciate refreshers of the important concepts.</p>
-<ul>
-<li><strong>Introduction and Motivation:</strong> Briefly outline your plan. What are you doing on this page, and why? Provide context and explain the goals of your analysis.</li>
-<li><strong>Overview of Methods:</strong> Give a concise explanation of the methods used. For example, if using K-Means clustering, describe what it is, how it works, the inputs and outputs, and key hyperparameters.</li>
-<li><strong>Code:</strong> Include the code you used to implement your workflow.</li>
-<li><strong>Summary and Interpretation of Results:</strong> Summarize your findings, interpret the results, and discuss their technical implications.</li>
-</ul>
+<section id="introduction" class="level2">
+<h2 class="anchored" data-anchor-id="introduction">Introduction</h2>
+<p>I want to understand whether or not draft prospect info can predict impact (PIE_4), survival (STUCK), and role (TIER), and how does it compare with draft position based on NBA team opinions. To do this I used supervised learning method build on top of the research previously dicussed.</p>
 </section>
-<section id="what-to-address" class="level2">
-<h2 class="anchored" data-anchor-id="what-to-address">What to address</h2>
-<p>The following is a list of some of the things you should address on this page. This list is not exhaustive, and you should use your judgment to decide what is most relevant to your project.</p>
-<p>Please do some form of “Feature selection” in your project and include a section on it. Discuss the process you went through to select the features that you used in your model, this should be done for both classification models and regression models. What did you include and why? What did you exclude? What was the reasoning behind your decisions? This section can be included here, or you can make a new page in the dropdown menu for it.</p>
-<p>Please break this page into a “regression” section, “binary classification” section, and a “Multi-class classification” section. For each case you should try multiple methods, including those discussed in class, and compare and contrast their preformance and results.</p>
-</section>
-<section id="data-preprocessing" class="level2">
-<h2 class="anchored" data-anchor-id="data-preprocessing">Data Preprocessing</h2>
-<ol type="1">
-<li><strong>Normalization or Standardization</strong>: Apply techniques to scale the data appropriately.</li>
-<li><strong>Feature Selection or Extraction</strong>: Identify and select the most relevant features for your analysis.</li>
-<li><strong>Encoding Categorical Variables</strong>: Convert categorical variables into a suitable format for modeling.</li>
-</ol>
-</section>
-<section id="model-selection" class="level2">
-<h2 class="anchored" data-anchor-id="model-selection">Model Selection</h2>
-<ol type="1">
-<li><strong>Model Rationale</strong>: Explain the reasons for selecting specific models or algorithms.</li>
-<li><strong>Overview of Algorithms</strong>: Provide a brief overview of the algorithms used</li>
-</ol>
+<section id="preprocessing" class="level2">
+<h2 class="anchored" data-anchor-id="preprocessing">Preprocessing</h2>
+<p>Where there was missing data I filled it in with the median for the column while adding a missing flag. These flags let the model use the fact that a player was unranked out of high school. I converted each feature to a z-score with mean 0 and sd 1 so stats measured in large numbers (points) do not dominate those measure in small numbers (blocks). In cross-validation, the medians, means, and SDs are learned from the training folds only, and then applied to the test fold. This is to prevent leakage from using information from testing in training. No encoding was needed since all features are numeric. POWER_CONF is already binary and the only categorical variables are used for adjusting the target or a target itself (TIER and POS3).</p>
 </section>
 <section id="training-and-testing-strategy" class="level2">
 <h2 class="anchored" data-anchor-id="training-and-testing-strategy">Training and Testing Strategy</h2>
-<ol type="1">
-<li><strong>Split Methods</strong>: Detail the splitting methods used (e.g., train-test split, cross-validation).</li>
-<li><strong>Dataset Proportions</strong>: Specify the proportions used for splitting the dataset.</li>
-</ol>
+<p>For training and testing I use 5-fold cross validation (CV). The data is split into five equal parts and the model trains on four and is tested on the fifth. This process is repeated five times so every player is tested once. This comes out to be a 80/20 train test split. The dataset is too small to have just one 20% test set, so averaging over the folds gives a steadier estimate. For classification, the folds are stratified so each fold keeps the same share of stuck vs not-stuck players and the same with tier. For the combine subset, 5-fold CV is run five times for 25 fits and reshuffled after each time.</p>
+<div id="cell-3" class="cell" data-execution_count="2">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> seaborn <span class="im">as</span> sns</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.pipeline <span class="im">import</span> make_pipeline</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.impute <span class="im">import</span> SimpleImputer</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.preprocessing <span class="im">import</span> StandardScaler</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.model_selection <span class="im">import</span> KFold, cross_validate, cross_val_predict</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> pd.read_csv(<span class="st">"../../data/processed-data/draft_model_table.csv"</span>)</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>pcs <span class="op">=</span> pd.read_csv(<span class="st">"../../data/processed-data/combine_pca_scores.csv"</span>)</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> df.merge(pcs, on<span class="op">=</span><span class="st">"PERSON_ID"</span>, how<span class="op">=</span><span class="st">"left"</span>)</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>power <span class="op">=</span> [<span class="st">"ACC"</span>, <span class="st">"Big 12"</span>, <span class="st">"Big East"</span>, <span class="st">"Big Ten"</span>, <span class="st">"SEC"</span>, <span class="st">"Pac-12"</span>]</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>df[<span class="st">"POWER_CONF"</span>] <span class="op">=</span> df[<span class="st">"conference"</span>].isin(power).astype(<span class="bu">int</span>)</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>COLLEGE <span class="op">=</span> [<span class="st">"usage"</span>, <span class="st">"offensiveRating"</span>, <span class="st">"defensiveRating"</span>, <span class="st">"PORPAG"</span>, <span class="st">"winShares.total"</span>, </span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>           <span class="st">"effectiveFieldGoalPct"</span>, <span class="st">"freeThrows.pct"</span>, <span class="st">"threePointFieldGoals.pct"</span>,</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>           <span class="st">"freeThrowRate"</span>, <span class="st">"offensiveReboundPct"</span>, <span class="st">"PTS_40"</span>, <span class="st">"AST_40"</span>, <span class="st">"TOV_40"</span>, <span class="st">"REB_40"</span>,</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>           <span class="st">"BLK_40"</span>, <span class="st">"STL_40"</span>, <span class="st">"3PA_40"</span>, <span class="st">"MPG"</span>, <span class="st">"START_PCT"</span>]</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>CONTEXT <span class="op">=</span> [<span class="st">"AGE_AT_DRAFT"</span>, <span class="st">"COLLEGE_SEASONS"</span>, <span class="st">"POWER_CONF"</span>, <span class="st">"rating"</span>]</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>COMBINE <span class="op">=</span> [<span class="st">"PC_SIZE"</span>, <span class="st">"PC_EXPLOSIVE"</span>, <span class="st">"PC_BULK"</span>, <span class="st">"PC_SLOW_LATERAL"</span>, <span class="st">"PC_SLOW_SPRINT"</span>]</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>FEATURES <span class="op">=</span> COLLEGE <span class="op">+</span> CONTEXT</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>cv <span class="op">=</span> KFold(n_splits<span class="op">=</span><span class="dv">5</span>, shuffle<span class="op">=</span><span class="va">True</span>, random_state<span class="op">=</span><span class="dv">123</span>)</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> pipe(model):</span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>    <span class="co"># fill gaps with the median and add a "was missing" flag</span></span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> make_pipeline(SimpleImputer(strategy<span class="op">=</span><span class="st">"median"</span>, add_indicator<span class="op">=</span><span class="va">True</span>), StandardScaler(), model)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
 </section>
-<section id="model-evaluation-metrics" class="level2">
-<h2 class="anchored" data-anchor-id="model-evaluation-metrics">Model Evaluation Metrics</h2>
-<ol type="1">
-<li><strong>Binary Classification Metrics</strong>: Discuss metrics such as accuracy, precision, recall, F1 score, and ROC-AUC.</li>
-<li><strong>Multiclass Classification Metrics</strong>: Include metrics such as confusion matrix and macro/micro F1 score.</li>
-<li><strong>Regression Metrics</strong>: Explain metrics such as RMSE, MAE, and R-squared, parity plots, etc.</li>
-</ol>
+<section id="feature-selection" class="level2">
+<h2 class="anchored" data-anchor-id="feature-selection">Feature Selection</h2>
+<p>The starting dataset included: 19 college stats plus 4 context features (age, college seasons, power conference, and recruiting rating). I excluded NBA-season columns to avoid leakage, AGE_IMPUTED, combine position, and one of each redundant pair from my correlation plot (stars, TS%). The draft pick was only included in baseline models and “pick + feature” models. I also added age x production interactions with PORPAG, PTS, BLK, STL, and AST, which improved 4 out of 5 folds. Lasso dropped 11 features while L1 logistic for STUCK dropped 20.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Kept by</th>
+<th>Features</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Both models</td>
+<td>PORPAG, win shares, eFG%, college seasons, PORPAG × youth, STL × youth</td>
+</tr>
+<tr class="even">
+<td>Impact only (Lasso, PIE_4)</td>
+<td>AST, REB, BLK, STL, 3PA per 40; 3P%; start %; power conference; recruiting rating; BLK × youth; AST × youth</td>
+</tr>
+<tr class="odd">
+<td>Survival only (L1 logistic, STUCK)</td>
+<td>Offensive rating, defensive rating</td>
+</tr>
+</tbody>
+</table>
+<div id="cell-5" class="cell" data-execution_count="3">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.ensemble <span class="im">import</span> RandomForestRegressor</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.inspection <span class="im">import</span> permutation_importance</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.model_selection <span class="im">import</span> train_test_split</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>reg <span class="op">=</span> df.dropna(subset<span class="op">=</span>[<span class="st">"PIE_4"</span>]).copy()</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>X, y <span class="op">=</span> reg[FEATURES], reg[<span class="st">"PIE_4"</span>]</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>corr <span class="op">=</span> X.corr().<span class="bu">abs</span>()</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(corr.where(np.triu(np.ones(corr.shape), <span class="dv">1</span>).astype(<span class="bu">bool</span>)).stack().loc[<span class="kw">lambda</span> s: s <span class="op">&gt;</span> <span class="fl">0.85</span>])</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>X_tr, X_te, y_tr, y_te <span class="op">=</span> train_test_split(X, y, test_size<span class="op">=</span><span class="fl">0.25</span>, random_state<span class="op">=</span><span class="dv">123</span>)</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>rf <span class="op">=</span> pipe(RandomForestRegressor(n_estimators<span class="op">=</span><span class="dv">300</span>, min_samples_leaf<span class="op">=</span><span class="dv">5</span>, random_state<span class="op">=</span><span class="dv">123</span>)).fit(X_tr, y_tr)</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>imp <span class="op">=</span> permutation_importance(rf, X_te, y_te, n_repeats<span class="op">=</span><span class="dv">20</span>, random_state<span class="op">=</span><span class="dv">123</span>)</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>pd.Series(imp.importances_mean, index<span class="op">=</span>FEATURES).sort_values().plot.barh(figsize<span class="op">=</span>(<span class="dv">7</span>, <span class="dv">8</span>))</span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">"Which draft-night features predict NBA impact (PIE)?"</span>)</span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">"Drop in R² when the feature is shuffled"</span>)</span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>usage  PTS_40    0.858459
+dtype: float64</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-3-output-2.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<div id="cell-6" class="cell" data-execution_count="4">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.linear_model <span class="im">import</span> LinearRegression, Ridge, RidgeCV, LassoCV</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> c <span class="kw">in</span> [<span class="st">"PORPAG"</span>, <span class="st">"PTS_40"</span>, <span class="st">"BLK_40"</span>, <span class="st">"STL_40"</span>, <span class="st">"AST_40"</span>]:</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    reg[<span class="ss">f"</span><span class="sc">{</span>c<span class="sc">}</span><span class="ss">_x_YOUTH"</span>] <span class="op">=</span> reg[c] <span class="op">*</span> (<span class="dv">23</span> <span class="op">-</span> reg[<span class="st">"AGE_AT_DRAFT"</span>])</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>FEATURES2 <span class="op">=</span> FEATURES <span class="op">+</span> [<span class="ss">f"</span><span class="sc">{</span>c<span class="sc">}</span><span class="ss">_x_YOUTH"</span> <span class="cf">for</span> c <span class="kw">in</span> [<span class="st">"PORPAG"</span>, <span class="st">"PTS_40"</span>, <span class="st">"BLK_40"</span>, <span class="st">"STL_40"</span>, <span class="st">"AST_40"</span>]]</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> label, feats <span class="kw">in</span> [(<span class="st">"Without interactions"</span>, FEATURES), (<span class="st">"With age interactions"</span>, FEATURES2)]:</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>    s <span class="op">=</span> cross_validate(pipe(LassoCV(cv<span class="op">=</span><span class="dv">5</span>, random_state<span class="op">=</span><span class="dv">123</span>)), reg[feats], y, cv<span class="op">=</span>cv, scoring<span class="op">=</span><span class="st">"r2"</span>)</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>label<span class="sc">:25s}</span><span class="ss"> R² = </span><span class="sc">{</span>s[<span class="st">'test_score'</span>]<span class="sc">.</span>mean()<span class="sc">:.4f}</span><span class="ss">"</span>)</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>lasso2 <span class="op">=</span> pipe(LassoCV(cv<span class="op">=</span><span class="dv">5</span>, random_state<span class="op">=</span><span class="dv">123</span>)).fit(reg[FEATURES2], y)</span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>coef2 <span class="op">=</span> pd.Series(lasso2[<span class="op">-</span><span class="dv">1</span>].coef_[:<span class="bu">len</span>(FEATURES2)], index<span class="op">=</span>FEATURES2)</span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(coef2.<span class="bu">filter</span>(like<span class="op">=</span><span class="st">"_x_YOUTH"</span>).<span class="bu">round</span>(<span class="dv">4</span>))</span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(s[<span class="st">"test_score"</span>].std())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Without interactions      R² = 0.2603
+With age interactions     R² = 0.2679
+PORPAG_x_YOUTH    0.0035
+PTS_40_x_YOUTH    0.0000
+BLK_40_x_YOUTH    0.0034
+STL_40_x_YOUTH    0.0001
+AST_40_x_YOUTH    0.0006
+dtype: float64
+0.05145687935224029</code></pre>
+</div>
+</div>
+<div id="cell-7" class="cell" data-execution_count="5">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>s1 <span class="op">=</span> cross_validate(pipe(LassoCV(cv<span class="op">=</span><span class="dv">5</span>, random_state<span class="op">=</span><span class="dv">123</span>)), reg[FEATURES], y, cv<span class="op">=</span>cv, scoring<span class="op">=</span><span class="st">"r2"</span>)[<span class="st">"test_score"</span>]</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>s2 <span class="op">=</span> cross_validate(pipe(LassoCV(cv<span class="op">=</span><span class="dv">5</span>, random_state<span class="op">=</span><span class="dv">123</span>)), reg[FEATURES2], y, cv<span class="op">=</span>cv, scoring<span class="op">=</span><span class="st">"r2"</span>)[<span class="st">"test_score"</span>]</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"per-fold gain:"</span>, (s2 <span class="op">-</span> s1).<span class="bu">round</span>(<span class="dv">4</span>), <span class="st">" folds improved:"</span>, (s2 <span class="op">&gt;</span> s1).<span class="bu">sum</span>(), <span class="st">"of 5"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>per-fold gain: [ 0.0065  0.0228  0.0072  0.008  -0.0067]  folds improved: 4 of 5</code></pre>
+</div>
+</div>
 </section>
-<section id="results" class="level2">
-<h2 class="anchored" data-anchor-id="results">Results</h2>
-<ol type="1">
-<li><strong>Model Performance Summary</strong>: Provide a summary of the model’s performance.</li>
-<li><strong>Visualizations</strong>: Include visualizations of results (e.g., ROC curves, feature importance plots).</li>
-</ol>
+<section id="regression-pie_4" class="level2">
+<h2 class="anchored" data-anchor-id="regression-pie_4">Regression: PIE_4</h2>
+<p>My final model uses Lasso regression. Lasso stands for Least Absolute Shrinkage and Selection Operator. Lasso regression applies a penalty to linear regression models to prevent overfitting. It is also called L1 penalty and adds a penalty term to the residual sum of squares, which is multiplied by the regularization parameter (<a href="https://www.ibm.com/think/topics/lasso-regression">IBM</a>). The other models I explored were:</p>
+<ul>
+<li>Linear regression: fits a line of best fit to the data with no penalty.</li>
+<li>Ridge: like Lasso, but the penalty squares the coefficients which does not remove any.</li>
+<li>Random forest: averages many decision trees, which can capture non-linear effects and interactions.</li>
+<li>Gradient boosting: builds trees one after another, each fixing the previous trees’ errors.</li>
+<li>Pick-only baseline: linear regression on draft position alone. It demonstrates what teams already know.</li>
+</ul>
+<p>The models were fit on 540 players and were evaluated using the following metrics: - R²: the percent of variation in PIE that the model explains. 0 is poor and 1 is perfect. - Root mean square error (RMSE): the average size of a prediction error. Larger errors are weighted more. - Mean absolute error (MAE): the average miss ignoring direction.</p>
+<div id="cell-9" class="cell" data-execution_count="6">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.ensemble <span class="im">import</span> RandomForestRegressor, GradientBoostingRegressor</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>rf <span class="op">=</span> <span class="kw">lambda</span>: RandomForestRegressor(n_estimators<span class="op">=</span><span class="dv">300</span>, min_samples_leaf<span class="op">=</span><span class="dv">5</span>, random_state<span class="op">=</span><span class="dv">123</span>)</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>models <span class="op">=</span> {</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Baseline: pick only"</span>:          (make_pipeline(LinearRegression()), [<span class="st">"OVERALL_PICK"</span>]),</span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Linear regression"</span>:            (pipe(LinearRegression()), FEATURES),</span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Ridge (alpha=10)"</span>:             (pipe(Ridge(alpha<span class="op">=</span><span class="dv">10</span>)), FEATURES),</span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>    <span class="st">"RidgeCV (tuned)"</span>:              (pipe(RidgeCV(alphas<span class="op">=</span>np.logspace(<span class="op">-</span><span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">30</span>))), FEATURES),</span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>    <span class="st">"LassoCV (tuned)"</span>:              (pipe(LassoCV(cv<span class="op">=</span><span class="dv">5</span>, random_state<span class="op">=</span><span class="dv">123</span>)), FEATURES),</span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Random forest"</span>:                (pipe(rf()), FEATURES),</span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Gradient boosting"</span>:            (pipe(GradientBoostingRegressor(random_state<span class="op">=</span><span class="dv">123</span>)), FEATURES),</span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a>    <span class="st">"LassoCV + age interactions"</span>:   (pipe(LassoCV(cv<span class="op">=</span><span class="dv">5</span>, random_state<span class="op">=</span><span class="dv">123</span>)), FEATURES2),</span>
+<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Pick + features (Lasso)"</span>:      (pipe(LassoCV(cv<span class="op">=</span><span class="dv">5</span>, random_state<span class="op">=</span><span class="dv">123</span>)), [<span class="st">"OVERALL_PICK"</span>] <span class="op">+</span> FEATURES2),</span>
+<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-17"><a href="#cb8-17" aria-hidden="true" tabindex="-1"></a>rows <span class="op">=</span> []</span>
+<span id="cb8-18"><a href="#cb8-18" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> name, (m, cols) <span class="kw">in</span> models.items():</span>
+<span id="cb8-19"><a href="#cb8-19" aria-hidden="true" tabindex="-1"></a>    s <span class="op">=</span> cross_validate(m, reg[cols], y, cv<span class="op">=</span>cv,</span>
+<span id="cb8-20"><a href="#cb8-20" aria-hidden="true" tabindex="-1"></a>                       scoring<span class="op">=</span>[<span class="st">"r2"</span>, <span class="st">"neg_root_mean_squared_error"</span>, <span class="st">"neg_mean_absolute_error"</span>])</span>
+<span id="cb8-21"><a href="#cb8-21" aria-hidden="true" tabindex="-1"></a>    rows.append({<span class="st">"model"</span>: name, <span class="st">"R2"</span>: s[<span class="st">"test_r2"</span>].mean(), <span class="st">"R2_sd"</span>: s[<span class="st">"test_r2"</span>].std(),</span>
+<span id="cb8-22"><a href="#cb8-22" aria-hidden="true" tabindex="-1"></a>                 <span class="st">"RMSE"</span>: <span class="op">-</span>s[<span class="st">"test_neg_root_mean_squared_error"</span>].mean(),</span>
+<span id="cb8-23"><a href="#cb8-23" aria-hidden="true" tabindex="-1"></a>                 <span class="st">"MAE"</span>: <span class="op">-</span>s[<span class="st">"test_neg_mean_absolute_error"</span>].mean()})</span>
+<span id="cb8-24"><a href="#cb8-24" aria-hidden="true" tabindex="-1"></a>results <span class="op">=</span> pd.DataFrame(rows).<span class="bu">round</span>(<span class="dv">4</span>)</span>
+<span id="cb8-25"><a href="#cb8-25" aria-hidden="true" tabindex="-1"></a>results</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="6">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">model</th>
+<th data-quarto-table-cell-role="th">R2</th>
+<th data-quarto-table-cell-role="th">R2_sd</th>
+<th data-quarto-table-cell-role="th">RMSE</th>
+<th data-quarto-table-cell-role="th">MAE</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">0</th>
+<td>Baseline: pick only</td>
+<td>0.0727</td>
+<td>0.0335</td>
+<td>0.0233</td>
+<td>0.0186</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">1</th>
+<td>Linear regression</td>
+<td>0.2392</td>
+<td>0.0534</td>
+<td>0.0210</td>
+<td>0.0169</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2</th>
+<td>Ridge (alpha=10)</td>
+<td>0.2458</td>
+<td>0.0536</td>
+<td>0.0209</td>
+<td>0.0169</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">3</th>
+<td>RidgeCV (tuned)</td>
+<td>0.2568</td>
+<td>0.0464</td>
+<td>0.0208</td>
+<td>0.0167</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">4</th>
+<td>LassoCV (tuned)</td>
+<td>0.2603</td>
+<td>0.0513</td>
+<td>0.0207</td>
+<td>0.0167</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">5</th>
+<td>Random forest</td>
+<td>0.2210</td>
+<td>0.0437</td>
+<td>0.0213</td>
+<td>0.0171</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">6</th>
+<td>Gradient boosting</td>
+<td>0.1908</td>
+<td>0.0510</td>
+<td>0.0217</td>
+<td>0.0174</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">7</th>
+<td>LassoCV + age interactions</td>
+<td>0.2679</td>
+<td>0.0515</td>
+<td>0.0206</td>
+<td>0.0166</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">8</th>
+<td>Pick + features (Lasso)</td>
+<td>0.2712</td>
+<td>0.0503</td>
+<td>0.0206</td>
+<td>0.0166</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<div id="cell-10" class="cell" data-execution_count="7">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>results.set_index(<span class="st">"model"</span>)[<span class="st">"R2"</span>].plot.barh(xerr<span class="op">=</span>results.set_index(<span class="st">"model"</span>)[<span class="st">"R2_sd"</span>], figsize<span class="op">=</span>(<span class="dv">7</span>, <span class="dv">5</span>))</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">"Cross-validated R² (± 1 SD across folds)"</span>)</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">"Predicting NBA impact (PIE)"</span>)</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-7-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<div id="cell-11" class="cell" data-execution_count="33">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>final <span class="op">=</span> pipe(LassoCV(cv<span class="op">=</span><span class="dv">5</span>, random_state<span class="op">=</span><span class="dv">123</span>)).fit(reg[FEATURES2], y)</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>coefs <span class="op">=</span> pd.Series(final[<span class="op">-</span><span class="dv">1</span>].coef_[:<span class="bu">len</span>(FEATURES2)], index<span class="op">=</span>FEATURES2)</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>kept <span class="op">=</span> coefs[coefs <span class="op">!=</span> <span class="dv">0</span>].sort_values()</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>kept.plot.barh(figsize<span class="op">=</span>(<span class="dv">7</span>, <span class="dv">7</span>), color<span class="op">=</span>[<span class="st">"firebrick"</span> <span class="cf">if</span> c <span class="op">&lt;</span> <span class="dv">0</span> <span class="cf">else</span> <span class="st">"steelblue"</span> <span class="cf">for</span> c <span class="kw">in</span> kept])</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>plt.axvline(<span class="dv">0</span>, color<span class="op">=</span><span class="st">"black"</span>, lw<span class="op">=</span><span class="fl">0.8</span>)</span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="ss">f"What predicts NBA impact? (Lasso kept </span><span class="sc">{</span><span class="bu">len</span>(kept)<span class="sc">}</span><span class="ss"> of </span><span class="sc">{</span><span class="bu">len</span>(FEATURES2)<span class="sc">}</span><span class="ss"> features)"</span>)</span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">"Change in PIE per 1 SD of the feature"</span>)</span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>plt.show()</span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Dropped:"</span>, coefs[coefs <span class="op">==</span> <span class="dv">0</span>].index.tolist())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-8-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Dropped: ['usage', 'offensiveRating', 'defensiveRating', 'freeThrows.pct', 'freeThrowRate', 'offensiveReboundPct', 'PTS_40', 'TOV_40', 'MPG', 'AGE_AT_DRAFT', 'PTS_40_x_YOUTH']</code></pre>
+</div>
+</div>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Feature</th>
+<th>Coefficient (per 1 SD)</th>
+<th>Direction</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>REB_40</td>
+<td>0.0061</td>
+<td>Higher PIE</td>
+</tr>
+<tr class="even">
+<td>AST_40</td>
+<td>0.0045</td>
+<td>Higher PIE</td>
+</tr>
+<tr class="odd">
+<td>PORPAG_x_YOUTH</td>
+<td>0.0035</td>
+<td>Higher PIE</td>
+</tr>
+<tr class="even">
+<td>BLK_40_x_YOUTH</td>
+<td>0.0034</td>
+<td>Higher PIE</td>
+</tr>
+<tr class="odd">
+<td>PORPAG</td>
+<td>0.0028</td>
+<td>Higher PIE</td>
+</tr>
+<tr class="even">
+<td>threePointFieldGoals.pct</td>
+<td>-0.0022</td>
+<td>Lower PIE</td>
+</tr>
+<tr class="odd">
+<td>effectiveFieldGoalPct</td>
+<td>0.0022</td>
+<td>Higher PIE</td>
+</tr>
+<tr class="even">
+<td>rating</td>
+<td>0.0019</td>
+<td>Higher PIE</td>
+</tr>
+<tr class="odd">
+<td>winShares.total</td>
+<td>0.0017</td>
+<td>Higher PIE</td>
+</tr>
+<tr class="even">
+<td>BLK_40</td>
+<td>0.0014</td>
+<td>Higher PIE</td>
+</tr>
+<tr class="odd">
+<td>AST_40_x_YOUTH</td>
+<td>0.0006</td>
+<td>Higher PIE</td>
+</tr>
+<tr class="even">
+<td>START_PCT</td>
+<td>-0.0005</td>
+<td>Lower PIE</td>
+</tr>
+<tr class="odd">
+<td>COLLEGE_SEASONS</td>
+<td>-0.0004</td>
+<td>Lower PIE</td>
+</tr>
+<tr class="even">
+<td>POWER_CONF</td>
+<td>-0.0003</td>
+<td>Lower PIE</td>
+</tr>
+<tr class="odd">
+<td>STL_40</td>
+<td>0.0002</td>
+<td>Higher PIE</td>
+</tr>
+<tr class="even">
+<td>3PA_40</td>
+<td>-0.0001</td>
+<td>Lower PIE</td>
+</tr>
+<tr class="odd">
+<td>STL_40_x_YOUTH</td>
+<td>0.0001</td>
+<td>Higher PIE</td>
+</tr>
+</tbody>
+</table>
+<p>The model of Lasso with age interactions had the best R² (0.27). The pick-only was 0.07, so college stats explain more of impact than draft slot does. Rebounds and assists per 40 are the biggest predictors, followed by production × youth. 3P% is the one clearly negative stat probably since it overlaps with eFG% and position (bigs shoot few threes but post high PIE).</p>
+<p>Below, the parity plot shows how the predictions are on a smaller range than the actual. Actual PIE runs from about 0.03 to 0.18, but almost every prediction lands between 0.06 and 0.12. This is normal for a model with an R² around 0.26 since the predictions pull toward the average when features only explain part of the variation. The Lasso penalty shrinks them further. The model is only roughly accurate and only the heavy disagreements are important.</p>
+<div id="cell-14" class="cell" data-execution_count="34">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>best, cols <span class="op">=</span> models[<span class="st">"LassoCV + age interactions"</span>]</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>pred <span class="op">=</span> cross_val_predict(best, reg[cols], y, cv<span class="op">=</span>cv)</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>lo, hi <span class="op">=</span> <span class="bu">min</span>(y.<span class="bu">min</span>(), pred.<span class="bu">min</span>()), <span class="bu">max</span>(y.<span class="bu">max</span>(), pred.<span class="bu">max</span>())</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">6</span>, <span class="dv">6</span>))</span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>plt.scatter(y, pred, alpha<span class="op">=</span><span class="fl">0.4</span>)</span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>plt.plot([lo, hi], [lo, hi], <span class="st">"r--"</span>, label<span class="op">=</span><span class="st">"Perfect prediction"</span>)</span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">"Actual PIE (first 4 NBA seasons)"</span>)</span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">"Predicted PIE"</span>)</span>
+<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">"Final model (Lasso + age interactions): predicted vs. actual, out-of-fold"</span>)</span>
+<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a>plt.legend()</span>
+<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
+<span id="cb12-13"><a href="#cb12-13" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-9-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>PIE is higher general for bigs, so some of the R² may just be the model spotting rebounders and shot-blockers. R² drops from about 0.27 to 0.20 when I compared players within their position, so some of the signal is position.</p>
+<div id="cell-16" class="cell" data-execution_count="10">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.linear_model <span class="im">import</span> LassoCV</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.model_selection <span class="im">import</span> cross_val_score</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>cv <span class="op">=</span> KFold(<span class="dv">5</span>, shuffle<span class="op">=</span><span class="va">True</span>, random_state<span class="op">=</span><span class="dv">123</span>)</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>comp <span class="op">=</span> {}</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> target <span class="kw">in</span> [<span class="st">"PIE_4"</span>, <span class="st">"PIE_POS"</span>]:</span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>    m <span class="op">=</span> pipe(LassoCV(cv<span class="op">=</span><span class="dv">5</span>, random_state<span class="op">=</span><span class="dv">123</span>))</span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>    s <span class="op">=</span> cross_val_score(m, reg[FEATURES2], reg[target], cv<span class="op">=</span>cv, scoring<span class="op">=</span><span class="st">"r2"</span>)</span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>target<span class="sc">}</span><span class="ss">: R2 = </span><span class="sc">{</span>s<span class="sc">.</span>mean()<span class="sc">:.4f}</span><span class="ss"> (sd </span><span class="sc">{</span>s<span class="sc">.</span>std()<span class="sc">:.4f}</span><span class="ss">)"</span>)</span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>    m.fit(reg[FEATURES2], reg[target])</span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a>    comp[target] <span class="op">=</span> pd.Series(m[<span class="op">-</span><span class="dv">1</span>].coef_[:<span class="bu">len</span>(FEATURES2)], index<span class="op">=</span>FEATURES2)</span>
+<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a>comp <span class="op">=</span> pd.DataFrame(comp)</span>
+<span id="cb13-14"><a href="#cb13-14" aria-hidden="true" tabindex="-1"></a>comp <span class="op">=</span> comp <span class="op">/</span> comp.<span class="bu">abs</span>().<span class="bu">max</span>()</span>
+<span id="cb13-15"><a href="#cb13-15" aria-hidden="true" tabindex="-1"></a>comp <span class="op">=</span> comp[(comp <span class="op">!=</span> <span class="dv">0</span>).<span class="bu">any</span>(axis<span class="op">=</span><span class="dv">1</span>)].sort_values(<span class="st">"PIE_4"</span>)</span>
+<span id="cb13-16"><a href="#cb13-16" aria-hidden="true" tabindex="-1"></a>comp.plot.barh(figsize<span class="op">=</span>(<span class="dv">7</span>, <span class="dv">8</span>))</span>
+<span id="cb13-17"><a href="#cb13-17" aria-hidden="true" tabindex="-1"></a>plt.axvline(<span class="dv">0</span>, color<span class="op">=</span><span class="st">"k"</span>, lw<span class="op">=</span><span class="fl">0.8</span>)</span>
+<span id="cb13-18"><a href="#cb13-18" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">"Lasso coefficients: raw PIE vs position-adjusted PIE"</span>)</span>
+<span id="cb13-19"><a href="#cb13-19" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
+<span id="cb13-20"><a href="#cb13-20" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>PIE_4: R2 = 0.2679 (sd 0.0515)
+PIE_POS: R2 = 0.1986 (sd 0.0501)</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-10-output-2.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
 </section>
-<section id="discussion" class="level2">
-<h2 class="anchored" data-anchor-id="discussion">Discussion</h2>
-<ol type="1">
-<li><strong>Result Interpretation</strong>: Interpret the results obtained from the analysis.</li>
-<li><strong>Model Performance Comparison</strong>: Compare the performance of different models.</li>
-<li><strong>Insights Gained</strong>: Share insights learned from the analysis.</li>
-</ol>
+<section id="binary-classification-stuck" class="level2">
+<h2 class="anchored" data-anchor-id="binary-classification-stuck">Binary Classification: STUCK</h2>
+<p>I ran binary classification on 702 players. The target is a binary variable, STUCK, which is 1 if the player was still in the NBA in his 4th season after the draft. It measures survival rather than impact. 69% of players stuck in the NBA. For the models, I used:</p>
+<ul>
+<li>Logistic regression: a linear model that uses the logistic function to output a probability of sticking.</li>
+<li>KNN (k = 15): uses the 15 most similar players in the training data in standardized feature space to predict by majority vote.</li>
+<li>Random forest and gradient boosting: they are classification versions of the tree models from the regression section.</li>
+<li>Baselines: pick only and pick + features.</li>
+</ul>
+<p>In the function call, I set class_weight=“balanced” which gives the smaller not-stuck group equal weight, so the model doesn’t just predict STUCK every time. 5-fold CV with stratification makes a 69/31 split in every fold.</p>
+<p>The metrics used for evaluation were:</p>
+<ul>
+<li>Accuracy: the percent of all predictions that were correct. This has to be taken with caution since 69% of players stick, so a model that predicts stick for all would look to be accurate.</li>
+<li>Precision: of the players the model said would stick, the percent that actually did.</li>
+<li>Recall: of the players who actually stuck, the share the model got.</li>
+<li>F1: the balance between precision and recall.</li>
+<li>ROC-AUC: the chance that a random player who stuck gets a higher predicted probability than a random player who didn’t. 0.5 is a coin flip and 1.0 is perfect.</li>
+</ul>
+<p>AUC is my main metric since it’s the only one not inflated by the base stick rate of 69%.</p>
+<div id="cell-18" class="cell" data-execution_count="11">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.model_selection <span class="im">import</span> StratifiedKFold</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.linear_model <span class="im">import</span> LogisticRegression</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.neighbors <span class="im">import</span> KNeighborsClassifier</span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.ensemble <span class="im">import</span> RandomForestClassifier, GradientBoostingClassifier</span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>PICK <span class="op">=</span> <span class="st">"OVERALL_PICK"</span></span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>clf_df <span class="op">=</span> df.dropna(subset<span class="op">=</span>[<span class="st">"STUCK"</span>]).copy()</span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> c <span class="kw">in</span> [<span class="st">"PORPAG"</span>, <span class="st">"PTS_40"</span>, <span class="st">"BLK_40"</span>, <span class="st">"STL_40"</span>, <span class="st">"AST_40"</span>]:</span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a>    clf_df[<span class="ss">f"</span><span class="sc">{</span>c<span class="sc">}</span><span class="ss">_x_YOUTH"</span>] <span class="op">=</span> clf_df[c] <span class="op">*</span> (<span class="dv">23</span> <span class="op">-</span> clf_df[<span class="st">"AGE_AT_DRAFT"</span>])</span>
+<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a>yc <span class="op">=</span> clf_df[<span class="st">"STUCK"</span>].astype(<span class="bu">int</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="cell-19" class="cell" data-execution_count="13">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.linear_model <span class="im">import</span> LogisticRegressionCV</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>l1 <span class="op">=</span> pipe(LogisticRegressionCV(l1_ratios<span class="op">=</span>(<span class="fl">1.0</span>,), solver<span class="op">=</span><span class="st">"saga"</span>, cv<span class="op">=</span><span class="dv">5</span>, scoring<span class="op">=</span><span class="st">"roc_auc"</span>,</span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>                               class_weight<span class="op">=</span><span class="st">"balanced"</span>, max_iter<span class="op">=</span><span class="dv">5000</span>, random_state<span class="op">=</span><span class="dv">123</span>))</span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>l1.fit(clf_df[FEATURES2], yc)</span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>coefs <span class="op">=</span> pd.Series(l1[<span class="op">-</span><span class="dv">1</span>].coef_[<span class="dv">0</span>][:<span class="bu">len</span>(FEATURES2)], index<span class="op">=</span>FEATURES2)</span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Dropped:"</span>, <span class="bu">list</span>(coefs[coefs <span class="op">==</span> <span class="dv">0</span>].index))</span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>coefs[coefs <span class="op">!=</span> <span class="dv">0</span>].sort_values().plot.barh(figsize<span class="op">=</span>(<span class="dv">6</span>, <span class="dv">6</span>), title<span class="op">=</span><span class="st">"L1 logistic coefficients (STUCK)"</span>)</span>
+<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a>plt.axvline(<span class="dv">0</span>, color<span class="op">=</span><span class="st">"k"</span>, lw<span class="op">=</span><span class="fl">0.8</span>)</span>
+<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
+<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Dropped: ['usage', 'freeThrows.pct', 'threePointFieldGoals.pct', 'freeThrowRate', 'offensiveReboundPct', 'PTS_40', 'AST_40', 'TOV_40', 'REB_40', 'BLK_40', 'STL_40', '3PA_40', 'MPG', 'START_PCT', 'AGE_AT_DRAFT', 'POWER_CONF', 'rating', 'PTS_40_x_YOUTH', 'BLK_40_x_YOUTH', 'AST_40_x_YOUTH']</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-12-output-2.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<div id="cell-20" class="cell" data-execution_count="14">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>skf <span class="op">=</span> StratifiedKFold(<span class="dv">5</span>, shuffle<span class="op">=</span><span class="va">True</span>, random_state<span class="op">=</span><span class="dv">123</span>)</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>clfs <span class="op">=</span> {</span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Baseline: pick only (LR)"</span>: (pipe(LogisticRegression(max_iter<span class="op">=</span><span class="dv">1000</span>)), [PICK]),</span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Logistic (balanced)"</span>:      (pipe(LogisticRegression(max_iter<span class="op">=</span><span class="dv">1000</span>, class_weight<span class="op">=</span><span class="st">"balanced"</span>)), FEATURES2),</span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">"KNN (k=15)"</span>:               (pipe(KNeighborsClassifier(<span class="dv">15</span>)), FEATURES2),</span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Random forest (balanced)"</span>: (pipe(RandomForestClassifier(<span class="dv">300</span>, min_samples_leaf<span class="op">=</span><span class="dv">5</span>, class_weight<span class="op">=</span><span class="st">"balanced"</span>, random_state<span class="op">=</span><span class="dv">123</span>)), FEATURES2),</span>
+<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Gradient boosting"</span>:        (pipe(GradientBoostingClassifier(random_state<span class="op">=</span><span class="dv">123</span>)), FEATURES2),</span>
+<span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Pick + features (LR)"</span>:     (pipe(LogisticRegression(max_iter<span class="op">=</span><span class="dv">1000</span>, class_weight<span class="op">=</span><span class="st">"balanced"</span>)), FEATURES2 <span class="op">+</span> [PICK]),</span>
+<span id="cb18-9"><a href="#cb18-9" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb18-10"><a href="#cb18-10" aria-hidden="true" tabindex="-1"></a>metrics <span class="op">=</span> [<span class="st">"accuracy"</span>, <span class="st">"precision"</span>, <span class="st">"recall"</span>, <span class="st">"f1"</span>, <span class="st">"roc_auc"</span>]</span>
+<span id="cb18-11"><a href="#cb18-11" aria-hidden="true" tabindex="-1"></a>rows <span class="op">=</span> {}</span>
+<span id="cb18-12"><a href="#cb18-12" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> name, (m, cols) <span class="kw">in</span> clfs.items():</span>
+<span id="cb18-13"><a href="#cb18-13" aria-hidden="true" tabindex="-1"></a>    s <span class="op">=</span> cross_validate(m, clf_df[cols], yc, cv<span class="op">=</span>skf, scoring<span class="op">=</span>metrics)</span>
+<span id="cb18-14"><a href="#cb18-14" aria-hidden="true" tabindex="-1"></a>    rows[name] <span class="op">=</span> {k: s[<span class="ss">f"test_</span><span class="sc">{</span>k<span class="sc">}</span><span class="ss">"</span>].mean() <span class="cf">for</span> k <span class="kw">in</span> metrics}</span>
+<span id="cb18-15"><a href="#cb18-15" aria-hidden="true" tabindex="-1"></a>clf_results <span class="op">=</span> pd.DataFrame(rows).T.<span class="bu">round</span>(<span class="dv">3</span>)</span>
+<span id="cb18-16"><a href="#cb18-16" aria-hidden="true" tabindex="-1"></a>clf_results</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="14">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">accuracy</th>
+<th data-quarto-table-cell-role="th">precision</th>
+<th data-quarto-table-cell-role="th">recall</th>
+<th data-quarto-table-cell-role="th">f1</th>
+<th data-quarto-table-cell-role="th">roc_auc</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Baseline: pick only (LR)</th>
+<td>0.768</td>
+<td>0.810</td>
+<td>0.865</td>
+<td>0.836</td>
+<td>0.828</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Logistic (balanced)</th>
+<td>0.644</td>
+<td>0.795</td>
+<td>0.649</td>
+<td>0.714</td>
+<td>0.673</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">KNN (k=15)</th>
+<td>0.678</td>
+<td>0.706</td>
+<td>0.909</td>
+<td>0.795</td>
+<td>0.611</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Random forest (balanced)</th>
+<td>0.661</td>
+<td>0.795</td>
+<td>0.683</td>
+<td>0.734</td>
+<td>0.679</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Gradient boosting</th>
+<td>0.638</td>
+<td>0.698</td>
+<td>0.836</td>
+<td>0.760</td>
+<td>0.637</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Pick + features (LR)</th>
+<td>0.749</td>
+<td>0.868</td>
+<td>0.749</td>
+<td>0.804</td>
+<td>0.804</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<div id="cell-21" class="cell" data-execution_count="15">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>clf_df[<span class="st">"ROUND1"</span>] <span class="op">=</span> clf_df[PICK] <span class="op">&lt;=</span> <span class="dv">30</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(clf_df.groupby(<span class="st">"ROUND1"</span>)[<span class="st">"STUCK"</span>].mean().<span class="bu">round</span>(<span class="dv">3</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>ROUND1
+False    0.439
+True     0.906
+Name: STUCK, dtype: float64</code></pre>
+</div>
+</div>
+<div id="cell-22" class="cell" data-execution_count="17">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>r2 <span class="op">=</span> clf_df[<span class="op">~</span>clf_df[<span class="st">"ROUND1"</span>]]</span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>y2 <span class="op">=</span> r2[<span class="st">"STUCK"</span>].astype(<span class="bu">int</span>)</span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">len</span>(r2), y2.mean().<span class="bu">round</span>(<span class="dv">3</span>))</span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> name, cols <span class="kw">in</span> [(<span class="st">"Pick only"</span>, [PICK]), (<span class="st">"Features"</span>, FEATURES2)]:</span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>    m <span class="op">=</span> pipe(LogisticRegression(max_iter<span class="op">=</span><span class="dv">1000</span>, class_weight<span class="op">=</span><span class="st">"balanced"</span>))</span>
+<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a>    s <span class="op">=</span> cross_validate(m, r2[cols], y2, cv<span class="op">=</span>skf, scoring<span class="op">=</span><span class="st">"roc_auc"</span>)</span>
+<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>name<span class="sc">}</span><span class="ss">: AUC = </span><span class="sc">{</span>s[<span class="st">'test_score'</span>]<span class="sc">.</span>mean()<span class="sc">:.3f}</span><span class="ss"> (sd </span><span class="sc">{</span>s[<span class="st">'test_score'</span>]<span class="sc">.</span>std()<span class="sc">:.3f}</span><span class="ss">)"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>330 0.439
+Pick only: AUC = 0.647 (sd 0.043)
+Features: AUC = 0.557 (sd 0.058)</code></pre>
+</div>
+</div>
+<div id="cell-23" class="cell" data-execution_count="18">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.metrics <span class="im">import</span> roc_curve, roc_auc_score</span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">6</span>, <span class="dv">6</span>))</span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> name <span class="kw">in</span> [<span class="st">"Baseline: pick only (LR)"</span>, <span class="st">"Logistic (balanced)"</span>, <span class="st">"Random forest (balanced)"</span>, <span class="st">"Pick + features (LR)"</span>]:</span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a>    m, cols <span class="op">=</span> clfs[name]</span>
+<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a>    p <span class="op">=</span> cross_val_predict(m, clf_df[cols], yc, cv<span class="op">=</span>skf, method<span class="op">=</span><span class="st">"predict_proba"</span>)[:, <span class="dv">1</span>]</span>
+<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a>    fpr, tpr, _ <span class="op">=</span> roc_curve(yc, p)</span>
+<span id="cb23-7"><a href="#cb23-7" aria-hidden="true" tabindex="-1"></a>    plt.plot(fpr, tpr, label<span class="op">=</span><span class="ss">f"</span><span class="sc">{</span>name<span class="sc">}</span><span class="ss"> (AUC </span><span class="sc">{</span>roc_auc_score(yc, p)<span class="sc">:.2f}</span><span class="ss">)"</span>)</span>
+<span id="cb23-8"><a href="#cb23-8" aria-hidden="true" tabindex="-1"></a>plt.plot([<span class="dv">0</span>, <span class="dv">1</span>], [<span class="dv">0</span>, <span class="dv">1</span>], <span class="st">"k--"</span>, lw<span class="op">=</span><span class="fl">0.8</span>)</span>
+<span id="cb23-9"><a href="#cb23-9" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">"False positive rate"</span>)</span>
+<span id="cb23-10"><a href="#cb23-10" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">"True positive rate"</span>)</span>
+<span id="cb23-11"><a href="#cb23-11" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">"Who sticks in the NBA? (out-of-fold ROC)"</span>)</span>
+<span id="cb23-12"><a href="#cb23-12" aria-hidden="true" tabindex="-1"></a>plt.legend(fontsize<span class="op">=</span><span class="dv">8</span>)</span>
+<span id="cb23-13"><a href="#cb23-13" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
+<span id="cb23-14"><a href="#cb23-14" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-16-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Pick-only AUC 0.83 beats every feature model and RF is best of those at 0.68. 91% of first-rounders stuck vs 44% of second-rounders. That is likely because first round contracts are guaranteed so teams don’t want to have dead money. Even in the second round alone the pick wins (0.65 vs 0.56).</p>
+</section>
+<section id="multi-class-classification-tier" class="level2">
+<h2 class="anchored" data-anchor-id="multi-class-classification-tier">Multi-class Classification: TIER</h2>
+<p>TIER places each player into a group based on their NBA minutes per game over the first four seasons. Bench is under 10 min, Rotation is 10–20, and Starter is over 20. The groups are fairly balanced (176 / 254 / 272). TIER tries to measure what role a player ends up in, not just if he stays in the league.</p>
+<p>The models I use are the same as STUCK: logistic regression, KNN with k = 15, random forest, gradient boosting, plus the pick-only and pick + features baselines. The same as before I set class_weight=“balanced”. For three classes, logistic regression uses the softmax function to transform one linear score per tier into probabilities that sum to 1, and predicts the tier with the highest probability.</p>
+<p>The metrics I used were:</p>
+<ul>
+<li>Macro-F1: F1 computed for each tier separately, then averaged so every tier counts the same.</li>
+<li>Micro-F1: pools all predictions together then averages the F1.</li>
+<li>One-vs-rest ROC-AUC: AUC for “Starter or not”, “Rotation or not”, and “Bench or not” all averaged</li>
+</ul>
+<p>Always guessing “Starter” gets 0.39 accuracy, so any useful model must beat that.</p>
+<div id="cell-26" class="cell" data-execution_count="25">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.metrics <span class="im">import</span> ConfusionMatrixDisplay</span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>yt <span class="op">=</span> clf_df[<span class="st">"TIER"</span>]</span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a>tier_models <span class="op">=</span> {</span>
+<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Baseline: pick only (LR)"</span>: (pipe(LogisticRegression(max_iter<span class="op">=</span><span class="dv">1000</span>)), [PICK]),</span>
+<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Logistic (balanced)"</span>:      (pipe(LogisticRegression(max_iter<span class="op">=</span><span class="dv">1000</span>, class_weight<span class="op">=</span><span class="st">"balanced"</span>)), FEATURES2),</span>
+<span id="cb24-7"><a href="#cb24-7" aria-hidden="true" tabindex="-1"></a>    <span class="st">"KNN (k=15)"</span>:               (pipe(KNeighborsClassifier(<span class="dv">15</span>)), FEATURES2),</span>
+<span id="cb24-8"><a href="#cb24-8" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Random forest (balanced)"</span>: (pipe(RandomForestClassifier(<span class="dv">300</span>, min_samples_leaf<span class="op">=</span><span class="dv">5</span>, class_weight<span class="op">=</span><span class="st">"balanced"</span>, random_state<span class="op">=</span><span class="dv">123</span>)), FEATURES2),</span>
+<span id="cb24-9"><a href="#cb24-9" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Gradient boosting"</span>:        (pipe(GradientBoostingClassifier(random_state<span class="op">=</span><span class="dv">123</span>)), FEATURES2),</span>
+<span id="cb24-10"><a href="#cb24-10" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Pick + features (LR)"</span>:     (pipe(LogisticRegression(max_iter<span class="op">=</span><span class="dv">1000</span>, class_weight<span class="op">=</span><span class="st">"balanced"</span>)), FEATURES2 <span class="op">+</span> [PICK]),</span>
+<span id="cb24-11"><a href="#cb24-11" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb24-12"><a href="#cb24-12" aria-hidden="true" tabindex="-1"></a>rows <span class="op">=</span> {}</span>
+<span id="cb24-13"><a href="#cb24-13" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> name, (m, cols) <span class="kw">in</span> tier_models.items():</span>
+<span id="cb24-14"><a href="#cb24-14" aria-hidden="true" tabindex="-1"></a>    s <span class="op">=</span> cross_validate(m, clf_df[cols], yt, cv<span class="op">=</span>skf, scoring<span class="op">=</span>[<span class="st">"accuracy"</span>, <span class="st">"f1_macro"</span>, <span class="st">"roc_auc_ovr"</span>])</span>
+<span id="cb24-15"><a href="#cb24-15" aria-hidden="true" tabindex="-1"></a>    rows[name] <span class="op">=</span> {k: s[<span class="ss">f"test_</span><span class="sc">{</span>k<span class="sc">}</span><span class="ss">"</span>].mean() <span class="cf">for</span> k <span class="kw">in</span> [<span class="st">"accuracy"</span>, <span class="st">"f1_macro"</span>, <span class="st">"roc_auc_ovr"</span>]}</span>
+<span id="cb24-16"><a href="#cb24-16" aria-hidden="true" tabindex="-1"></a>pd.DataFrame(rows).T.<span class="bu">round</span>(<span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="25">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">accuracy</th>
+<th data-quarto-table-cell-role="th">f1_macro</th>
+<th data-quarto-table-cell-role="th">roc_auc_ovr</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Baseline: pick only (LR)</th>
+<td>0.566</td>
+<td>0.557</td>
+<td>0.749</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Logistic (balanced)</th>
+<td>0.459</td>
+<td>0.447</td>
+<td>0.638</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">KNN (k=15)</th>
+<td>0.454</td>
+<td>0.427</td>
+<td>0.628</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Random forest (balanced)</th>
+<td>0.499</td>
+<td>0.488</td>
+<td>0.665</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Gradient boosting</th>
+<td>0.463</td>
+<td>0.439</td>
+<td>0.628</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Pick + features (LR)</th>
+<td>0.513</td>
+<td>0.504</td>
+<td>0.715</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<p>For TIER, having only the pick wins again (pick-only AUC 0.75 vs best stats model RF 0.67). RF is the best stats-only model, unlike with PIE where Lasso was the best. All four feature models are very close (within about 0.04 AUC). The college stats carry some signal about role as they just beat the guess-Starter baseline. Like survival in the league, role follows draft slot likely because of the opportunities provided the worse the team is and the higher they are drafted.</p>
+<div id="cell-28" class="cell" data-execution_count="26">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>m, cols <span class="op">=</span> tier_models[<span class="st">"Pick + features (LR)"</span>]</span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>pred_t <span class="op">=</span> cross_val_predict(m, clf_df[cols], yt, cv<span class="op">=</span>skf)</span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>ConfusionMatrixDisplay.from_predictions(yt, pred_t, labels<span class="op">=</span>[<span class="st">"Bench"</span>, <span class="st">"Rotation"</span>, <span class="st">"Starter"</span>], normalize<span class="op">=</span><span class="st">"true"</span>, values_format<span class="op">=</span><span class="st">".2f"</span>)</span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">"TIER: out-of-fold confusion matrix"</span>)</span>
+<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-18-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>The model separates the two extremes pretty well. Only 10–12% of players get mixed up between Bench and Starter. Rotation is only 31% correct and gets spread across the three tiers.</p>
+</section>
+<section id="do-combine-measurements-add-value" class="level2">
+<h2 class="anchored" data-anchor-id="do-combine-measurements-add-value">Do Combine Measurements Add Value?</h2>
+<section id="setup" class="level3">
+<h3 class="anchored" data-anchor-id="setup">Setup</h3>
+<p>Do combine measurements add anything once college production is known? Teramoto et al.&nbsp;says the combine predicts NBA performance, but Moxley &amp; Towne say it does not once production is controlled. My data consists of 345 players with both combine and a PIE data. There are four feature sets: college only, combine PCs only, college + PCs, and college + height/wingspan relative to position.</p>
+<div id="cell-31" class="cell" data-execution_count="27">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.model_selection <span class="im">import</span> RepeatedKFold</span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>PCS <span class="op">=</span> [<span class="st">"PC_SIZE"</span>, <span class="st">"PC_EXPLOSIVE"</span>, <span class="st">"PC_BULK"</span>, <span class="st">"PC_SLOW_LATERAL"</span>, <span class="st">"PC_SLOW_SPRINT"</span>]</span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>pcs <span class="op">=</span> pd.read_csv(<span class="st">"../../data/processed-data/combine_pcs.csv"</span>)</span>
+<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a>s5 <span class="op">=</span> reg.drop(columns<span class="op">=</span>PCS, errors<span class="op">=</span><span class="st">"ignore"</span>).merge(pcs, on<span class="op">=</span><span class="st">"PERSON_ID"</span>, how<span class="op">=</span><span class="st">"inner"</span>)</span>
+<span id="cb26-5"><a href="#cb26-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">len</span>(s5))</span>
+<span id="cb26-6"><a href="#cb26-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-7"><a href="#cb26-7" aria-hidden="true" tabindex="-1"></a><span class="co"># height and wingspan relative to others at the same position</span></span>
+<span id="cb26-8"><a href="#cb26-8" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> c <span class="kw">in</span> [<span class="st">"HEIGHT_WO_SHOES"</span>, <span class="st">"WINGSPAN"</span>]:</span>
+<span id="cb26-9"><a href="#cb26-9" aria-hidden="true" tabindex="-1"></a>    s5[<span class="ss">f"</span><span class="sc">{</span>c<span class="sc">}</span><span class="ss">_VS_POS"</span>] <span class="op">=</span> s5.groupby(<span class="st">"POS3"</span>)[c].transform(<span class="kw">lambda</span> s: (s <span class="op">-</span> s.mean()) <span class="op">/</span> s.std())</span>
+<span id="cb26-10"><a href="#cb26-10" aria-hidden="true" tabindex="-1"></a>SIZE_POS <span class="op">=</span> [<span class="st">"HEIGHT_WO_SHOES_VS_POS"</span>, <span class="st">"WINGSPAN_VS_POS"</span>]</span>
+<span id="cb26-11"><a href="#cb26-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-12"><a href="#cb26-12" aria-hidden="true" tabindex="-1"></a>rkf <span class="op">=</span> RepeatedKFold(n_splits<span class="op">=</span><span class="dv">5</span>, n_repeats<span class="op">=</span><span class="dv">5</span>, random_state<span class="op">=</span><span class="dv">123</span>)</span>
+<span id="cb26-13"><a href="#cb26-13" aria-hidden="true" tabindex="-1"></a>rows <span class="op">=</span> {}</span>
+<span id="cb26-14"><a href="#cb26-14" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> target <span class="kw">in</span> [<span class="st">"PIE_4"</span>, <span class="st">"PIE_POS"</span>]:</span>
+<span id="cb26-15"><a href="#cb26-15" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> name, cols <span class="kw">in</span> [(<span class="st">"College only"</span>, FEATURES2),</span>
+<span id="cb26-16"><a href="#cb26-16" aria-hidden="true" tabindex="-1"></a>                       (<span class="st">"Combine PCs only"</span>, PCS <span class="op">+</span> [<span class="st">"AGE_AT_DRAFT"</span>]),</span>
+<span id="cb26-17"><a href="#cb26-17" aria-hidden="true" tabindex="-1"></a>                       (<span class="st">"College + PCs"</span>, FEATURES2 <span class="op">+</span> PCS),</span>
+<span id="cb26-18"><a href="#cb26-18" aria-hidden="true" tabindex="-1"></a>                       (<span class="st">"College + size vs position"</span>, FEATURES2 <span class="op">+</span> SIZE_POS),</span>
+<span id="cb26-19"><a href="#cb26-19" aria-hidden="true" tabindex="-1"></a>                       (<span class="st">"College + PCs + size vs position"</span>, FEATURES2 <span class="op">+</span> PCS <span class="op">+</span> SIZE_POS)]:</span>
+<span id="cb26-20"><a href="#cb26-20" aria-hidden="true" tabindex="-1"></a>        s <span class="op">=</span> cross_val_score(pipe(LassoCV(cv<span class="op">=</span><span class="dv">5</span>, random_state<span class="op">=</span><span class="dv">42</span>)), s5[cols], s5[target], cv<span class="op">=</span>rkf, scoring<span class="op">=</span><span class="st">"r2"</span>)</span>
+<span id="cb26-21"><a href="#cb26-21" aria-hidden="true" tabindex="-1"></a>        rows[(target, name)] <span class="op">=</span> {<span class="st">"R2"</span>: s.mean(), <span class="st">"sd"</span>: s.std()}</span>
+<span id="cb26-22"><a href="#cb26-22" aria-hidden="true" tabindex="-1"></a>pd.DataFrame(rows).T.<span class="bu">round</span>(<span class="dv">4</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>345</code></pre>
+</div>
+<div class="cell-output cell-output-display" data-execution_count="27">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">R2</th>
+<th data-quarto-table-cell-role="th">sd</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th rowspan="5" data-quarto-table-cell-role="th" data-valign="top">PIE_4</th>
+<th data-quarto-table-cell-role="th">College only</th>
+<td>0.1380</td>
+<td>0.0992</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Combine PCs only</th>
+<td>-0.0086</td>
+<td>0.0711</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">College + PCs</th>
+<td>0.1271</td>
+<td>0.1017</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">College + size vs position</th>
+<td>0.1359</td>
+<td>0.0986</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">College + PCs + size vs position</th>
+<td>0.1267</td>
+<td>0.1013</td>
+</tr>
+<tr class="even">
+<th rowspan="5" data-quarto-table-cell-role="th" data-valign="top">PIE_POS</th>
+<th data-quarto-table-cell-role="th">College only</th>
+<td>0.0853</td>
+<td>0.0831</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Combine PCs only</th>
+<td>-0.0202</td>
+<td>0.0501</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">College + PCs</th>
+<td>0.0810</td>
+<td>0.0819</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">College + size vs position</th>
+<td>0.0843</td>
+<td>0.0827</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">College + PCs + size vs position</th>
+<td>0.0796</td>
+<td>0.0808</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+</section>
+<section id="results" class="level3">
+<h3 class="anchored" data-anchor-id="results">Results</h3>
+<p>Combine PCs alone had an R² below 0 (−0.009 for PIE_4, −0.020 for PIE_POS) which is worse than predicting the average every time. Starting with college stats, after adding PCs the R² goes from 0.138 to 0.127. Size vs position gives an R² of 0.136, so there’s no gain on top of college stats. The fold SDs which are about 0.10, are much bigger than these differences, so the combine appears to add nothing.</p>
+</section>
+<section id="discussion" class="level3">
+<h3 class="anchored" data-anchor-id="discussion">Discussion</h3>
+<p>Supporting Moxley &amp; Towne, my findings are that the combine affects where players get drafted, but not how they perform in the NBA once college production is known. One limitation is that this group leaves out many top picks who skip testing, so the R² on this subset (0.14) is lower than the full model’s (0.27).</p>
 </section>
 </section>
-<section id="code" class="level1">
-<h1>Code</h1>
-<p>Provide the source code used for this section of the project here.</p>
-<p>If you’re using a package for code organization, you can import it at this point. However, make sure that the <strong>actual workflow steps</strong>—including data processing, analysis, and other key tasks—are conducted and clearly demonstrated on this page. The goal is to show the technical flow of your project, highlighting how the code is executed to achieve your results.</p>
-<p>If relevant, link to additional documentation or external references that explain any complex components. This section should give readers a clear view of how the project is implemented from a technical perspective.</p>
-<p>Remember, this page is a technical narrative, NOT just a notebook with a collection of code cells, include in-line Prose, to describe what is going on.</p>
+<section id="scouting-mistakes" class="level2">
+<h2 class="anchored" data-anchor-id="scouting-mistakes">Scouting Mistakes</h2>
+<section id="setup-1" class="level3">
+<h3 class="anchored" data-anchor-id="setup-1">Setup</h3>
+<p>Next, I wanted to explore which players did the draft over- or under-value, and could data have flagged them? To explore this I examined two out-of-fold predictions of PIE_POS per player. One was from the LassoCV model (college stats) and the other was from draft position alone (log of pick) so I could compare the two and see the difference in valuations. The model edge is the model prediction minus the pick prediction or how much more the model liked him than his slot indicated teams did. I calculated BEAT_SLOT from his actual PIE adjusted for position (PIE_POS) minus his expected PIE by slot drafted. I used PIE_POS because raw PIE flagged mostly bigs.</p>
+<div id="cell-34" class="cell" data-execution_count="28">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy.stats <span class="im">import</span> spearmanr</span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a>best, cols <span class="op">=</span> models[<span class="st">"LassoCV + age interactions"</span>]</span>
+<span id="cb28-4"><a href="#cb28-4" aria-hidden="true" tabindex="-1"></a>s6 <span class="op">=</span> reg[[<span class="st">"PLAYER_NAME"</span>, <span class="st">"DRAFT_YEAR"</span>, PICK, <span class="st">"PIE_POS"</span>]].copy()</span>
+<span id="cb28-5"><a href="#cb28-5" aria-hidden="true" tabindex="-1"></a>s6[<span class="st">"PRED_MODEL"</span>] <span class="op">=</span> cross_val_predict(best, reg[cols], reg[<span class="st">"PIE_POS"</span>], cv<span class="op">=</span>cv)</span>
+<span id="cb28-6"><a href="#cb28-6" aria-hidden="true" tabindex="-1"></a>s6[<span class="st">"PRED_PICK"</span>]  <span class="op">=</span> cross_val_predict(LinearRegression(), np.log(reg[[PICK]]), reg[<span class="st">"PIE_POS"</span>], cv<span class="op">=</span>cv)</span>
+<span id="cb28-7"><a href="#cb28-7" aria-hidden="true" tabindex="-1"></a>s6[<span class="st">"MODEL_EDGE"</span>] <span class="op">=</span> s6[<span class="st">"PRED_MODEL"</span>] <span class="op">-</span> s6[<span class="st">"PRED_PICK"</span>]</span>
+<span id="cb28-8"><a href="#cb28-8" aria-hidden="true" tabindex="-1"></a>s6[<span class="st">"BEAT_SLOT"</span>]  <span class="op">=</span> s6[<span class="st">"PIE_POS"</span>] <span class="op">-</span> s6[<span class="st">"PRED_PICK"</span>]</span>
+<span id="cb28-9"><a href="#cb28-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-10"><a href="#cb28-10" aria-hidden="true" tabindex="-1"></a>rho, p <span class="op">=</span> spearmanr(s6[<span class="st">"MODEL_EDGE"</span>], s6[<span class="st">"BEAT_SLOT"</span>])</span>
+<span id="cb28-11"><a href="#cb28-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Spearman = </span><span class="sc">{</span>rho<span class="sc">:.3f}</span><span class="ss">, p = </span><span class="sc">{</span>p<span class="sc">:.4f}</span><span class="ss">"</span>)</span>
+<span id="cb28-12"><a href="#cb28-12" aria-hidden="true" tabindex="-1"></a>s6[<span class="st">"EDGE_Q"</span>] <span class="op">=</span> pd.qcut(s6[<span class="st">"MODEL_EDGE"</span>], <span class="dv">4</span>, labels<span class="op">=</span>[<span class="st">"Model much lower"</span>, <span class="st">"Lower"</span>, <span class="st">"Higher"</span>, <span class="st">"Model much higher"</span>])</span>
+<span id="cb28-13"><a href="#cb28-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(s6.groupby(<span class="st">"EDGE_Q"</span>)[<span class="st">"BEAT_SLOT"</span>].agg([<span class="st">"mean"</span>, (<span class="st">"pct_beat_slot"</span>, <span class="kw">lambda</span> s: (s <span class="op">&gt;</span> <span class="dv">0</span>).mean()), <span class="st">"size"</span>]).<span class="bu">round</span>(<span class="dv">3</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Spearman = 0.292, p = 0.0000
+                    mean  pct_beat_slot  size
+EDGE_Q                                       
+Model much lower  -0.330          0.370   135
+Lower             -0.136          0.407   135
+Higher             0.120          0.541   135
+Model much higher  0.340          0.637   135</code></pre>
+</div>
+</div>
+</section>
+<section id="results-1" class="level3">
+<h3 class="anchored" data-anchor-id="results-1">Results</h3>
+<p>The Spearman correlation between MODEL_EDGE and BEAT_SLOT is 0.29 (p &lt; 0.001). Players where the model was much higher beat their slot 64% of the time vs 37% where the model was much lower on them. The middle two groups were 41% and 54%, which is much closer to a coin flip.</p>
+<div id="cell-36" class="cell" data-execution_count="29">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a>cols_show <span class="op">=</span> [<span class="st">"PLAYER_NAME"</span>, <span class="st">"DRAFT_YEAR"</span>, PICK, <span class="st">"PIE_POS"</span>, <span class="st">"PRED_PICK"</span>, <span class="st">"PRED_MODEL"</span>, <span class="st">"MODEL_EDGE"</span>]</span>
+<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a><span class="co"># A top-3 pick can't really be a steal</span></span>
+<span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a>late <span class="op">=</span> s6[s6[PICK] <span class="op">&gt;</span> <span class="dv">3</span>]</span>
+<span id="cb30-4"><a href="#cb30-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Steals the model flagged (model liked more than slot, and he beat his slot):"</span>)</span>
+<span id="cb30-5"><a href="#cb30-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(late[(late.MODEL_EDGE <span class="op">&gt;</span> <span class="dv">0</span>) <span class="op">&amp;</span> (late.BEAT_SLOT <span class="op">&gt;</span> <span class="dv">0</span>)].nlargest(<span class="dv">10</span>, <span class="st">"MODEL_EDGE"</span>)[cols_show].<span class="bu">round</span>(<span class="dv">3</span>))</span>
+<span id="cb30-6"><a href="#cb30-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Misses the model flagged (model liked less than slot, and he underperformed):"</span>)</span>
+<span id="cb30-7"><a href="#cb30-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(s6[(s6.MODEL_EDGE <span class="op">&lt;</span> <span class="dv">0</span>) <span class="op">&amp;</span> (s6.BEAT_SLOT <span class="op">&lt;</span> <span class="dv">0</span>)].nsmallest(<span class="dv">10</span>, <span class="st">"MODEL_EDGE"</span>)[cols_show].<span class="bu">round</span>(<span class="dv">3</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Steals the model flagged (model liked more than slot, and he beat his slot):
+           PLAYER_NAME  DRAFT_YEAR  OVERALL_PICK  PIE_POS  PRED_PICK  \
+321       DeJuan Blair        2009            37    0.070     -0.338   
+605     Charles Bassey        2021            53    0.621     -0.482   
+558      Neemias Queta        2021            39    0.034     -0.357   
+465        George Hill        2008            26    0.378     -0.215   
+191         Tyler Ulis        2016            34   -0.128     -0.304   
+538       Jared Butler        2021            40    0.483     -0.367   
+202          Ty Lawson        2009            18    1.455     -0.068   
+295       Ryan Rollins        2022            44    0.819     -0.408   
+695  Jarred Vanderbilt        2018            41    0.793     -0.376   
+19          Kevin Love        2008             5    2.203      0.451   
+
+     PRED_MODEL  MODEL_EDGE  
+321       1.174       1.512  
+605       0.577       1.059  
+558       0.618       0.974  
+465       0.650       0.865  
+191       0.496       0.800  
+538       0.379       0.746  
+202       0.622       0.690  
+295       0.270       0.678  
+695       0.297       0.673  
+19        1.119       0.668  
+Misses the model flagged (model liked less than slot, and he underperformed):
+          PLAYER_NAME  DRAFT_YEAR  OVERALL_PICK  PIE_POS  PRED_PICK  \
+562     Bernard James        2012            33   -1.134     -0.292   
+351  Tristan Thompson        2011             4   -0.284      0.555   
+585        Tony Snell        2013            20   -0.935     -0.091   
+206    Andrew Wiggins        2014             1    0.064      1.111   
+280      Bradley Beal        2012             3    0.404      0.650   
+631   Anthony Bennett        2013             1   -0.834      1.090   
+681   Ziaire Williams        2021            10   -0.741      0.168   
+435   Harrison Barnes        2012             7   -0.298      0.319   
+313      Jaylen Brown        2016             3    0.241      0.545   
+574    Victor Oladipo        2013             2    0.649      0.833   
+
+     PRED_MODEL  MODEL_EDGE  
+562      -1.703      -1.410  
+351      -0.526      -1.081  
+585      -1.165      -1.074  
+206       0.111      -1.000  
+280      -0.316      -0.965  
+631       0.136      -0.954  
+681      -0.757      -0.925  
+435      -0.575      -0.894  
+313      -0.310      -0.855  
+574       0.034      -0.799  </code></pre>
+</div>
+</div>
+<p>Top-3 picks were excluded from steals, since teams already expect stars there.</p>
+<p><strong>Steals</strong> (the model liked him more than his slot, and he outplayed it):</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Player</th>
+<th>Draft</th>
+<th>Pick</th>
+<th>Slot expected</th>
+<th>Model expected</th>
+<th>Actual</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Kevin Love</td>
+<td>2008</td>
+<td>5</td>
+<td>+0.45</td>
+<td>+1.12</td>
+<td>+2.20</td>
+</tr>
+<tr class="even">
+<td>Ty Lawson</td>
+<td>2009</td>
+<td>18</td>
+<td>-0.07</td>
+<td>+0.62</td>
+<td>+1.46</td>
+</tr>
+<tr class="odd">
+<td>Charles Bassey</td>
+<td>2021</td>
+<td>53</td>
+<td>-0.48</td>
+<td>+0.58</td>
+<td>+0.62</td>
+</tr>
+<tr class="even">
+<td>Jarred Vanderbilt</td>
+<td>2018</td>
+<td>41</td>
+<td>-0.38</td>
+<td>+0.30</td>
+<td>+0.79</td>
+</tr>
+<tr class="odd">
+<td>George Hill</td>
+<td>2008</td>
+<td>26</td>
+<td>-0.22</td>
+<td>+0.65</td>
+<td>+0.38</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Misses</strong> (the model liked him less than his slot, and he underperformed it):</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Player</th>
+<th>Draft</th>
+<th>Pick</th>
+<th>Slot expected</th>
+<th>Model expected</th>
+<th>Actual</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Anthony Bennett</td>
+<td>2013</td>
+<td>1</td>
+<td>+1.09</td>
+<td>+0.14</td>
+<td>-0.83</td>
+</tr>
+<tr class="even">
+<td>Tristan Thompson</td>
+<td>2011</td>
+<td>4</td>
+<td>+0.56</td>
+<td>-0.53</td>
+<td>-0.28</td>
+</tr>
+<tr class="odd">
+<td>Bernard James</td>
+<td>2012</td>
+<td>33</td>
+<td>-0.29</td>
+<td>-1.70</td>
+<td>-1.13</td>
+</tr>
+<tr class="even">
+<td>Tony Snell</td>
+<td>2013</td>
+<td>20</td>
+<td>-0.09</td>
+<td>-1.17</td>
+<td>-0.94</td>
+</tr>
+<tr class="odd">
+<td>Ziaire Williams</td>
+<td>2021</td>
+<td>10</td>
+<td>+0.17</td>
+<td>-0.76</td>
+<td>-0.74</td>
+</tr>
+</tbody>
+</table>
+<p>The full list also includes players such as Bradley Beal, Jaylen Brown, and Victor Oladipo, who became All-Stars after year 4. PIE_4 only covers the first four seasons, so late bloomers can look like misses.</p>
+</section>
+<section id="interpretation" class="level3">
+<h3 class="anchored" data-anchor-id="interpretation">Interpretation</h3>
+<p>The large disagreements are the ones that matter. The model is not useful for fine-tuning a draft board, but when it strongly disagrees in both ways, teams should take a second look. There is a survivorship bias in this. Since it is only inclusive of players with 500+ NBA minutes, a second-rounder who got cut before then is not taken into account even though he’d likely count against the model. These results show that college stats contain information about NBA impact that the draft order doesn’t fully reflect, but it doesn’t show that the model is better than scouts overall. There are many factors that scouts see that the model cannot such as individual player workouts, medical info, and interviews.</p>
+</section>
+</section>
+<section id="conference-strength" class="level2">
+<h2 class="anchored" data-anchor-id="conference-strength">Conference Strength</h2>
+<section id="setup-2" class="level3">
+<h3 class="anchored" data-anchor-id="setup-2">Setup</h3>
+<p>The last question I explored was: do teams undervalue players from outside the major conferences? There are six division one conferences considered power conferences: ACC, Big 12, Big East, Big Ten, SEC, and Pac-12. I took BEAT_SLOT from the scouting section above and compared the two groups between power and non power. The Mann-Whitney U test compares the two groups like a t-test but does so by using rank, not by average, so it doesn’t assume the data is normally distributed and isn’t thrown off by a few extreme players.</p>
+<div id="cell-39" class="cell" data-execution_count="30">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy.stats <span class="im">import</span> mannwhitneyu</span>
+<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a>s6 <span class="op">=</span> s6.drop(columns<span class="op">=</span><span class="st">"POWER_CONF"</span>, errors<span class="op">=</span><span class="st">"ignore"</span>).join(reg[<span class="st">"POWER_CONF"</span>])</span>
+<span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(s6.groupby(<span class="st">"POWER_CONF"</span>)[<span class="st">"BEAT_SLOT"</span>].agg([<span class="st">"mean"</span>, <span class="st">"median"</span>, (<span class="st">"pct_beat_slot"</span>, <span class="kw">lambda</span> s: (s <span class="op">&gt;</span> <span class="dv">0</span>).mean()), <span class="st">"size"</span>]).<span class="bu">round</span>(<span class="dv">3</span>))</span>
+<span id="cb32-4"><a href="#cb32-4" aria-hidden="true" tabindex="-1"></a>a, b <span class="op">=</span> s6.loc[s6.POWER_CONF <span class="op">==</span> <span class="dv">1</span>, <span class="st">"BEAT_SLOT"</span>], s6.loc[s6.POWER_CONF <span class="op">==</span> <span class="dv">0</span>, <span class="st">"BEAT_SLOT"</span>]</span>
+<span id="cb32-5"><a href="#cb32-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(mannwhitneyu(a, b))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>             mean  median  pct_beat_slot  size
+POWER_CONF                                    
+0           0.158   0.112           0.57   100
+1          -0.038  -0.072           0.47   440
+MannwhitneyuResult(statistic=np.float64(19180.0), pvalue=np.float64(0.04529778274726865))</code></pre>
+</div>
+</div>
+</section>
+<section id="results-2" class="level3">
+<h3 class="anchored" data-anchor-id="results-2">Results</h3>
+<p>Non-power-conference players beat their slot 57% of the time versus 47% for power-conference players. On average they outplayed their slot by 0.16 SD, while power-conference players fell 0.04 SD short (p = 0.045).</p>
+</section>
+<section id="interpretation-1" class="level3">
+<h3 class="anchored" data-anchor-id="interpretation-1">Interpretation</h3>
+<p>These results are suggestive but not strong since the p-value is just under 0.05, the group of players is small (100), and I ran several tests in this project, so a result this close to the 0.05 cutoff could be chance. This test also has survivorship bias since small-school players who flopped may never have reached 500 minutes, which leaves mostly the success stories in the data. Like my other results, EDA found no difference in STUCK by conference (p = 0.23), so the edge shows up in impact, not survival. The Lasso coefficient on POWER_CONF was slightly negative which could be because scouts may discount more than needed the production against weaker competition.</p>
+</section>
+</section>
+<section id="summary" class="level2">
+<h2 class="anchored" data-anchor-id="summary">Summary</h2>
+<p>Draft slot predicts minutes and survival far better than it predicts impact likely because of contracts and sunk cost. Teams play the players they invested in and likely have more opportunities for younger players if they are drafting high. The big gap is between the pick and everything else. The combine measurements add nothing once you have college stats. Large disagreements between the model and the draft slot tend to line up with the model predicting the correct outcomes (Spearman 0.29). As mentioned above, there are common limitations throughout with survivorship, judgement on a small four season window, and a small n.&nbsp;Future work could include incorporating more drafts, international players, and tracking/defensive data to increase accuracy.</p>
 
 
 </section>

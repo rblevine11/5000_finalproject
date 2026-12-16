@@ -97,8 +97,8 @@ ul.task-list li input[type="checkbox"] {
 <span class="menu-text">Home</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../instructions/overview.html"> 
-<span class="menu-text">Instructions</span></a>
+    <a class="nav-link" href="../about.html"> 
+<span class="menu-text">About</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="../report/report.html"> 
@@ -155,9 +155,7 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#to-do" id="toc-to-do" class="nav-link active" data-scroll-target="#to-do">To-do</a></li>
-  <li><a href="#member-1" id="toc-member-1" class="nav-link" data-scroll-target="#member-1">Member-1:</a></li>
-  <li><a href="#member-2" id="toc-member-2" class="nav-link" data-scroll-target="#member-2">Member-2</a></li>
+  <li><a href="#log" id="toc-log" class="nav-link active" data-scroll-target="#log">Log</a></li>
   </ul>
 </nav>
     </div>
@@ -183,39 +181,44 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>Use this page to track your progress and keep a log of your contributions to the project, please update this each time you work on your project, it is generally a good habit to adopt.</p>
-<p>If you are working as a team, at the end, you can duplicate the project and add it to your individual portfolio websites. If you do, you <strong>MUST</strong> retain attribution to your teammates. Removing attribution would constitute plagiarism.</p>
-<section id="to-do" class="level2">
-<h2 class="anchored" data-anchor-id="to-do">To-do</h2>
+<p>Solo project</p>
+<section id="log" class="level2">
+<h2 class="anchored" data-anchor-id="log">Log</h2>
+<p><strong>Fri 12-11-2026</strong></p>
 <ul class="task-list">
-<li><label><input type="checkbox">Explore possible topics by brainstorming with GPT</label></li>
-<li><label><input type="checkbox">write a technical methods sections for K-means</label></li>
-<li><label><input type="checkbox">write a technical methods sections for PCA</label></li>
+<li><label><input type="checkbox" checked="">Read the project instructions and brainstormed topics</label></li>
+<li><label><input type="checkbox" checked="">Picked NBA draft “scouting mistakes” and scoped it to NCAA D1 draftees</label></li>
+<li><label><input type="checkbox" checked="">Started the literature review (Teramoto et al., Moxley &amp; Towne, Berri et al.)</label></li>
+<li><label><input type="checkbox" checked="">Decided to drop combine shooting drills and to run PCA on combine measurements</label></li>
+<li><label><input type="checkbox" checked="">Set up a separate conda environment for <code>nba_api</code> and <code>cbbd</code></label></li>
 </ul>
-<p>… etc</p>
-</section>
-<section id="member-1" class="level2">
-<h2 class="anchored" data-anchor-id="member-1">Member-1:</h2>
-<p>Provide their name, a link to their “About Me” page.</p>
-<p>Also, describe a log of their project roles.</p>
-<p><strong>Weekly project contribution log:</strong></p>
-<p><strong>T: 10-15-2024</strong></p>
+<p><strong>Sat 12-12-2026 – Sun 12-13-2026</strong></p>
 <ul class="task-list">
-<li><label><input type="checkbox" checked="">Coordinate with team member to set up weekly meeting time</label></li>
+<li><label><input type="checkbox" checked="">Collected raw data from nba_api</label></li>
+<li><label><input type="checkbox" checked="">Linked draft picks to college stats by cleaned name and season</label></li>
+<li><label><input type="checkbox" checked="">Built the cleaned modeling table (702 players) with STUCK, TIER and PIE_4 targets</label></li>
+<li><label><input type="checkbox" checked="">EDA: distributions, Kruskal-Wallis tests, correlation heatmap, pick vs outcome</label></li>
+<li><label><input type="checkbox" checked="">Unsupervised learning: PCA on combine data, t-SNE, K-Means, DBSCAN, Ward clustering</label></li>
+<li><label><input type="checkbox" checked="">Supervised learning: PIE regression, STUCK binary classification, TIER multi-class classification</label></li>
 </ul>
-<p><strong>M: 10-14-2024</strong></p>
+<p><strong>Mon 12-14-2026</strong></p>
 <ul class="task-list">
-<li><label><input type="checkbox" checked="">Do a first draft of the project landing page</label></li>
+<li><label><input type="checkbox" checked="">Added position-adjusted PIE (PIE_POS) and size relative to position</label></li>
+<li><label><input type="checkbox" checked="">Fixed bugs in the data columns and clustering</label></li>
+<li><label><input type="checkbox" checked="">Finished the combine-value test and scouting-mistakes analysis</label></li>
+<li><label><input type="checkbox" checked="">Wrote the landing page, About page and data collection write-up</label></li>
 </ul>
-</section>
-<section id="member-2" class="level2">
-<h2 class="anchored" data-anchor-id="member-2">Member-2</h2>
-<p>Provide their name, a link to their “About Me” page.</p>
-<p>Also, describe a log of their project roles.</p>
-<p><strong>Weekly project contribution log:</strong></p>
-<p><strong>W: 10-16-2024</strong></p>
+<p><strong>Tue 12-15-2026</strong></p>
 <ul class="task-list">
-<li><label><input type="checkbox" checked="">Attend first group meeting</label></li>
+<li><label><input type="checkbox" checked="">Wrote the data cleaning, EDA, unsupervised and supervised write-ups</label></li>
+<li><label><input type="checkbox" checked="">Fixed .gitignore so raw and processed data are not committed</label></li>
+<li><label><input type="checkbox" checked="">Moved the write-ups into the notebooks next to their code</label></li>
+<li><label><input type="checkbox" checked="">Filled in supervised results</label></li>
+<li><label><input type="checkbox" checked="">Wrote the LLM usage log</label></li>
+<li><label><input type="checkbox" checked="">Write the non-technical report</label></li>
+<li><label><input type="checkbox" checked="">Remove the Instructions page from the navbar</label></li>
+<li><label><input type="checkbox">Render the site and upload to Georgetown Domains</label></li>
+<li><label><input type="checkbox">Submit the PDF, zip files and links on Canvas</label></li>
 </ul>
 
 
