@@ -2,46 +2,42 @@
 title: "Progress log"
 ---
 
-Use this page to track your progress and keep a log of your contributions to the project, please update this each time you work on your project, it is generally a good habit to adopt.
+**Ryan Levine** ([About me](../about.qmd)). Solo project: I completed every part of the project myself, from topic selection and data collection through modeling and the website.
 
-If you are working as a team, at the end, you can duplicate the project and add it to your individual portfolio websites. If you do, you **MUST** retain attribution to your teammates. Removing attribution would constitute plagiarism.
+## Log
 
-## To-do
+**Fri 12-11-2026**
 
-* [ ] Explore possible topics by brainstorming with GPT 
-* [ ] write a technical methods sections for K-means
-* [ ] write a technical methods sections for PCA
+* [x] Read the project instructions and brainstormed topics
+* [x] Picked NBA draft "scouting mistakes" and scoped it to NCAA D1 draftees
+* [x] Started the literature review (Teramoto et al., Moxley & Towne, Berri et al.)
+* [x] Decided to drop combine shooting drills and to run PCA on combine measurements
+* [x] Set up a separate conda environment for `nba_api` and `cbbd`
 
-... etc 
+**Sat 12-12-2026 – Sun 12-13-2026**
 
-## Member-1:
+* [x] Collected raw data from nba_api
+* [x] Linked draft picks to college stats by cleaned name and season
+* [x] Built the cleaned modeling table (702 players) with STUCK, TIER and PIE_4 targets
+* [x] EDA: distributions, Kruskal-Wallis tests, correlation heatmap, pick vs outcome
+* [x] Unsupervised learning: PCA on combine data, t-SNE, K-Means, DBSCAN, Ward clustering
+* [x] Supervised learning: PIE regression, STUCK binary classification, TIER multi-class classification
 
-Provide their name, a link to their "About Me" page.
+**Mon 12-14-2026**
 
-Also, describe a log of their project roles.
+* [x] Added position-adjusted PIE (PIE_POS) and size relative to position
+* [x] Fixed bugs in the data columns and clustering
+* [x] Finished the combine-value test and scouting-mistakes analysis
+* [x] Wrote the landing page, About page and data collection write-up
 
-**Weekly project contribution log:**
+**Tue 12-15-2026**
 
-
-**T: 10-15-2024** 
-
-* [x] Coordinate with team member to set up weekly meeting time 
-
-
-**M: 10-14-2024** 
-
-* [x] Do a first draft of the project landing page 
-
-
-## Member-2
-
-Provide their name, a link to their "About Me" page.
-
-Also, describe a log of their project roles.
-
-**Weekly project contribution log:**
-
-
-**W: 10-16-2024** 
-
-* [x] Attend first group meeting
+* [x] Wrote the data cleaning, EDA, unsupervised and supervised write-ups
+* [x] Fixed .gitignore so raw and processed data are not committed
+* [x] Moved the write-ups into the notebooks next to their code
+* [x] Filled in supervised results
+* [x] Wrote the LLM usage log
+* [x] Write the non-technical report
+* [x] Remove the Instructions page from the navbar
+* [ ] Render the site and upload to Georgetown Domains
+* [ ] Submit the PDF, zip files and links on Canvas

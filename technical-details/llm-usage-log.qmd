@@ -2,20 +2,39 @@
 title: "LLM usage log"
 ---
 
-This page can serve as a "catch-all" for LLM use cases that don’t involve content creation, such as reformatting your own ideas, commenting code that you wrote, or proofreading text, PDF summarization.
+I used Claude (Anthropic) for help throughout this project. The written analysis on each page is my own wording unless noted below. This log lists where an LLM was involved.
 
-LLM tools were used in the following way for the tasks below
+## Brainstorming and planning
 
-## Brainstorming
+* Brainstormed project topics and narrowed to NBA draft "scouting mistakes."
+* Helped scope the project (NCAA D1 draftees, 2008–2022 drafts) and choose targets (PIE_4, STUCK, TIER).
 
-* To create the initial idea, LLM tools were used to brainstorm ideas and provide feedback and refine the project plan.
+## Literature review
 
-## Writing: 
+* Found candidate sources.
+* Generated BibTeX entries for references.bib, which I checked against the sources.
 
-* Reformating text from bulleted lists into proses 
-* Proofreading
-* Text summarization for literature review 
+## Code
 
-## Code: 
+* Explained the nba_api and CollegeBasketballData (cbbd) APIs and provided starter code for the data collection calls.
+* Debugged code.
+* Provided code for plots and making visuals look good.
+* Helped teach syntax.
+* Explained error messages and why cells ran slowly.
 
-* Code commenting and explanatory documentation 
+## Explanations of concepts
+
+* Explained methods and metrics I wrote about.
+* Helped interpret confusing outputs.
+
+## Writing
+
+* Gave feedback on my drafts: typos, unclear claims, missing results, and statistical accuracy. I made the revisions myself.
+* Built markdown tables from my outputs.
+* Reformatted my data cleaning text into markdown headings.
+* Built logs.
+
+## Website formatting
+
+* Moved my existing write-up text into the notebooks so each section sits next to its code (no wording changes).
+* Helped fix .gitignore so data and the API key are not committed.
