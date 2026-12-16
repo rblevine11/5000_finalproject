@@ -16,8 +16,6 @@ website:
         text: Home
       - href: about.qmd
         text: About
-      - href: instructions/overview.qmd
-        text: Instructions
 
       - href: report/report.qmd
         text: Report

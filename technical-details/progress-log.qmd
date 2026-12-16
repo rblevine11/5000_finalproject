@@ -2,7 +2,7 @@
 title: "Progress log"
 ---
 
-**Ryan Levine** ([About me](../about.qmd)). Solo project: I completed every part of the project myself, from topic selection and data collection through modeling and the website.
+Solo project
 
 ## Log
 
