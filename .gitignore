@@ -5,3 +5,4 @@
 data/raw-data/
 data/processed-data/
 .DS_Store
+_site/
